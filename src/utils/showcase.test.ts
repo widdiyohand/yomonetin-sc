@@ -12,6 +12,7 @@ import {
   getNewWorks,
   getOtherWorksByCreator,
   getVideoDemos,
+  isValidHttpsUrl,
   isValidSafeUrl,
   parseHashRoute,
 } from './showcase';
@@ -22,8 +23,8 @@ test('dataset memenuhi batas minimum brief (>=12 karya, >=6 kreator, >=4 kategor
   assert.ok(data.works.length >= 12, `Expected >= 12 works, got ${data.works.length}`);
   assert.ok(data.creators.length >= 6, `Expected >= 6 creators, got ${data.creators.length}`);
   assert.ok(data.categories.length >= 4, `Expected >= 4 categories, got ${data.categories.length}`);
-  assert.equal(data.site.brandName, 'Yo Monetine Showcase');
-  assert.equal(data.site.heroKicker, 'YO MONETINE SHOWCASE');
+  assert.equal(data.site.brandName, 'yomonetin-showcase');
+  assert.equal(data.site.heroKicker, 'yomonetin-showcase');
 
   const expectedJasaSlugs = [
     'jasa-clipping-video-pendek',
@@ -64,7 +65,14 @@ test('semua slug unik dan relasi creatorId / categorySlug valid', () => {
       `Invalid priceLabel format on ${work.slug}: ${work.priceLabel}`
     );
     assert.ok(work.included.length >= 3, `Work ${work.slug} should list what is included`);
+    assert.equal(work.isSample, true, `Bundled work ${work.slug} should be marked isSample: true`);
   }
+  for (const creator of data.creators) {
+    assert.equal(creator.isSample, true, `Bundled creator ${creator.slug} should be marked isSample: true`);
+  }
+  assert.equal(isValidHttpsUrl('https://contoh.id/karya'), true);
+  assert.equal(isValidHttpsUrl('http://contoh.id/karya'), false);
+  assert.equal(isValidHttpsUrl(''), false);
 });
 
 test('tidak ada field terlarang seperti jumlah pembeli, rating, atau angka penjualan', () => {
@@ -116,7 +124,38 @@ test('jumlah karya kreator dan karya lain dari kreator sama dihitung dinamis', (
 test('featured, new works, video demos, dan kategori dengan jumlah terisi benar', () => {
   assert.ok(getFeaturedWorks(data).length >= 4);
   assert.ok(getNewWorks(data).length >= 3);
-  assert.ok(getVideoDemos(data).length >= 3);
+  assert.equal(getVideoDemos(data).length, 0);
+
+  const synthetic: ShowcaseData = {
+    ...data,
+    works: [
+      ...data.works,
+      {
+        ...data.works[0],
+        id: 'real-with-youtube',
+        slug: 'real-with-youtube',
+        isSample: false,
+        videoUrl: 'https://youtu.be/dQw4w9WgXcQ',
+      },
+      {
+        ...data.works[0],
+        id: 'sample-with-youtube',
+        slug: 'sample-with-youtube',
+        isSample: true,
+        videoUrl: 'https://youtu.be/dQw4w9WgXcQ',
+      },
+      {
+        ...data.works[0],
+        id: 'real-with-invalid-video',
+        slug: 'real-with-invalid-video',
+        isSample: false,
+        videoUrl: 'https://example.com/not-youtube',
+      },
+    ],
+  };
+  const demos = getVideoDemos(synthetic);
+  assert.equal(demos.length, 1);
+  assert.equal(demos[0].work.id, 'real-with-youtube');
 
   const categoriesWithCounts = getCategoriesWithCounts(data);
   const totalCount = categoriesWithCounts.reduce((acc, c) => acc + c.count, 0);
@@ -137,6 +176,8 @@ test('routing hash dan format durasi bekerja bolak-balik', () => {
   });
 
   assert.equal(buildHashRoute({ page: 'category', slug: 'produk-digital' }), '#/kategori/produk-digital');
+  assert.deepEqual(parseHashRoute('#/admin'), { page: 'admin' });
+  assert.equal(buildHashRoute({ page: 'admin' }), '#/admin');
   assert.equal(formatDuration(134), '02:14');
   assert.equal(formatDuration(5), '00:05');
 });

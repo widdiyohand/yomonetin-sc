@@ -1,28 +1,58 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Check, Copy, Mail, X } from 'lucide-react';
-import type { Category, SiteConfig } from '../types/showcase';
+import { Check, Clock, Copy, LogIn, Send, X } from 'lucide-react';
+import type { Category, SiteConfig, WorkSubmission } from '../types/showcase';
+import { useFirebase } from '../context/FirebaseProvider';
+import { getReadableFirestoreError } from '../lib/firebase';
+import { createSubmission, fetchMySubmissions } from '../services/showcaseDb';
+import {
+  buildSubmissionValidationError,
+  formatPriceLabel,
+} from '../utils/securityValidation';
 
 interface SubmissionModalProps {
   open: boolean;
   site: SiteConfig;
   categories: Category[];
   onClose: () => void;
+  onOpenPrivacyPolicy?: () => void;
 }
+
+const STATUS_BADGE: Record<WorkSubmission['status'], { label: string; cls: string }> = {
+  pending: {
+    label: 'Menunggu Kurasi',
+    cls: 'border-amber-400/35 bg-amber-500/15 text-amber-200',
+  },
+  approved: {
+    label: 'Disetujui',
+    cls: 'border-emerald-400/35 bg-emerald-500/15 text-emerald-200',
+  },
+  rejected: {
+    label: 'Perlu Revisi',
+    cls: 'border-rose-400/35 bg-rose-500/15 text-rose-200',
+  },
+};
 
 export function SubmissionModal({
   open,
   site,
   categories,
   onClose,
+  onOpenPrivacyPolicy,
 }: SubmissionModalProps) {
+  const { authReady, user, signInWithGoogle } = useFirebase();
   const [creatorName, setCreatorName] = useState('');
   const [workTitle, setWorkTitle] = useState('');
-  const [categorySlug, setCategorySlug] = useState(categories[0]?.slug ?? '');
+  const [categorySlug, setCategorySlug] = useState(categories[0]?.slug ?? 'jasa');
   const [priceLabel, setPriceLabel] = useState('');
   const [workUrl, setWorkUrl] = useState('');
+  const [videoUrl, setVideoUrl] = useState('');
+  const [audience, setAudience] = useState('');
   const [summary, setSummary] = useState('');
   const [error, setError] = useState('');
-  const [submittedDraft, setSubmittedDraft] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [authLoading, setAuthLoading] = useState(false);
+  const [savedSubmission, setSavedSubmission] = useState<WorkSubmission | null>(null);
+  const [mySubmissions, setMySubmissions] = useState<WorkSubmission[]>([]);
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -34,52 +64,111 @@ export function SubmissionModal({
     return () => window.removeEventListener('keydown', handleKey);
   }, [open, onClose]);
 
+  useEffect(() => {
+    if (!open || !authReady || !user) return;
+    if (!creatorName && user.displayName) {
+      setCreatorName(user.displayName);
+    }
+    let cancelled = false;
+    fetchMySubmissions(user.uid)
+      .then((items) => {
+        if (!cancelled) setMySubmissions(items);
+      })
+      .catch(() => {
+        // Non-blocking for modal open
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open, authReady, user, creatorName]);
+
   if (!open) return null;
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleLogin = async () => {
+    setError('');
+    setAuthLoading(true);
+    try {
+      await signInWithGoogle();
+    } catch (err) {
+      setError(getReadableFirestoreError(err));
+    } finally {
+      setAuthLoading(false);
+    }
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!creatorName.trim() || !workTitle.trim() || !workUrl.trim() || !summary.trim()) {
-      setError('Mohon lengkapi nama kreator, judul karya, tautan tujuan, dan deskripsi singkat.');
+    const validationErr = buildSubmissionValidationError({
+      creatorName,
+      workTitle,
+      categorySlug,
+      priceLabel: priceLabel.trim() || 'Gratis',
+      workUrl,
+      videoUrl,
+      summary,
+      audience,
+    });
+    if (validationErr) {
+      setError(validationErr);
       return;
     }
-    try {
-      const parsed = new URL(workUrl.trim());
-      if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
-        setError('Tautan karya harus diawali dengan https:// atau http://.');
-        return;
-      }
-    } catch {
-      setError('Masukkan alamat tautan yang valid, contoh: https://karyamu.id');
+
+    if (!user) {
+      setError('Masuk dengan akun Google terlebih dahulu agar pengajuan tersimpan ke database.');
       return;
     }
 
     setError('');
-    const catName = categories.find((c) => c.slug === categorySlug)?.name ?? categorySlug;
-    const draft = [
-      `Pengajuan Karya — ${site.brandName}`,
-      `Nama Kreator: ${creatorName.trim()}`,
-      `Judul Karya: ${workTitle.trim()}`,
-      `Kategori: ${catName}`,
-      `Harga: ${priceLabel.trim() || 'Akan dikonfirmasi'}`,
-      `Tautan Tujuan: ${workUrl.trim()}`,
-      `Deskripsi Singkat: ${summary.trim()}`,
-    ].join('\n');
-    setSubmittedDraft(draft);
-    setCopied(false);
+    setSubmitting(true);
+    try {
+      const created = await createSubmission({
+        creatorName,
+        categorySlug,
+        workTitle,
+        priceLabel: formatPriceLabel(priceLabel || 'Gratis'),
+        workUrl,
+        videoUrl: videoUrl.trim() || undefined,
+        summary,
+        audience,
+      });
+      setSavedSubmission(created);
+      setMySubmissions((prev) => [created, ...prev]);
+      setWorkTitle('');
+      setPriceLabel('');
+      setWorkUrl('');
+      setVideoUrl('');
+      setAudience('');
+      setSummary('');
+      setCopied(false);
+    } catch (err) {
+      setError(getReadableFirestoreError(err));
+    } finally {
+      setSubmitting(false);
+    }
   };
 
-  const handleCopy = async () => {
+  const handleCopySummary = async () => {
+    if (!savedSubmission) return;
+    const catName =
+      categories.find((c) => c.slug === savedSubmission.categorySlug)?.name ??
+      savedSubmission.categorySlug;
+    const text = [
+      `Pengajuan Karya — ${site.brandName}`,
+      `Nama Kreator: ${savedSubmission.creatorName}`,
+      `Judul Karya: ${savedSubmission.workTitle}`,
+      `Kategori: ${catName}`,
+      `Harga: ${savedSubmission.priceLabel}`,
+      `Tautan Tujuan: ${savedSubmission.workUrl}`,
+      ...(savedSubmission.videoUrl ? [`Video YouTube: ${savedSubmission.videoUrl}`] : []),
+      `Masalah yang Diselesaikan: ${savedSubmission.summary}`,
+    ].join('\n');
     try {
-      await navigator.clipboard.writeText(submittedDraft);
+      await navigator.clipboard.writeText(text);
       setCopied(true);
     } catch {
       setCopied(false);
     }
   };
-
-  const mailtoHref = `mailto:${site.submissionEmail}?subject=${encodeURIComponent(
-    `Pengajuan Karya: ${workTitle.trim()}`
-  )}&body=${encodeURIComponent(submittedDraft)}`;
 
   const inputClass =
     'h-11 w-full rounded-lg border border-white/14 bg-white/[0.04] px-3 text-sm text-white placeholder:text-[#7E89A0] focus:border-[#5B8EFF] focus:outline-none';
@@ -104,7 +193,7 @@ export function SubmissionModal({
               {site.footerTitle}
             </h2>
             <p className="mt-1 text-sm text-[#A6B0C3]">
-              Siapkan ringkasan karyamu untuk dikirim ke tim kurasi.
+              Kirim karyamu langsung ke antrean kurasi admin {site.brandName}.
             </p>
           </div>
           <button
@@ -118,7 +207,7 @@ export function SubmissionModal({
         </div>
 
         <div className="p-5 sm:p-6">
-          <div className="mb-6 rounded-xl border border-white/[0.1] bg-white/[0.03] p-4">
+          <div className="mb-5 rounded-xl border border-white/[0.1] bg-white/[0.03] p-4">
             <p className="text-xs font-semibold tracking-[0.08em] text-[#7AA5FF]">
               PANDUAN KURASI SINGKAT
             </p>
@@ -132,49 +221,82 @@ export function SubmissionModal({
             </ul>
           </div>
 
-          {submittedDraft ? (
+          {!user ? (
+            <div className="rounded-xl border border-[#5B8EFF]/35 bg-[#2E66F5]/10 p-5 text-center">
+              <p className="font-serif text-lg font-medium text-white">
+                Masuk dengan Google untuk mengirim karya
+              </p>
+              <p className="mx-auto mt-1.5 max-w-sm text-sm text-[#B4BDD0]">
+                Pengajuan tersimpan langsung di database dan kamu bisa memantau status kurasinya kapan saja.
+              </p>
+              {error && (
+                <div
+                  role="alert"
+                  className="mt-4 rounded-lg border border-rose-400/35 bg-rose-500/15 px-4 py-2.5 text-sm text-rose-200"
+                >
+                  {error}
+                </div>
+              )}
+              <button
+                type="button"
+                onClick={handleLogin}
+                disabled={authLoading}
+                className="cobalt-btn-primary mt-5 inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium text-white disabled:opacity-60"
+              >
+                <LogIn className="h-4 w-4" />
+                {authLoading ? 'Membuka login…' : 'Masuk dengan Google'}
+              </button>
+              {onOpenPrivacyPolicy && (
+                <p className="mt-3 text-xs text-[#9AA4B8]">
+                  Dengan masuk, data akun Google dasar digunakan sesuai{' '}
+                  <button
+                    type="button"
+                    onClick={onOpenPrivacyPolicy}
+                    className="font-medium text-[#8EB4FF] underline underline-offset-2 transition-colors hover:text-white"
+                  >
+                    Kebijakan Privasi
+                  </button>
+                  .
+                </p>
+              )}
+            </div>
+          ) : savedSubmission ? (
             <div className="space-y-4">
-              <div className="rounded-xl border border-[#5B8EFF]/40 bg-[#2E66F5]/15 p-4">
-                <p className="text-sm font-semibold text-[#9EC0FF]">
-                  Draf pengajuan siap dikirim
+              <div className="rounded-xl border border-emerald-400/35 bg-emerald-500/10 p-4">
+                <p className="text-sm font-semibold text-emerald-200">
+                  Pengajuan berhasil tersimpan
                 </p>
                 <p className="mt-1 text-sm text-[#DCE3F2]">
-                  Salin ringkasan di bawah ini atau buka langsung aplikasi email kamu untuk mengirim ke{' '}
-                  <span className="font-medium text-white">{site.submissionEmail}</span>.
+                  Karya <strong className="text-white">{savedSubmission.workTitle}</strong> sudah masuk ke antrean kurasi admin dan akan segera ditinjau.
                 </p>
               </div>
 
-              <pre className="overflow-x-auto whitespace-pre-wrap rounded-xl border border-white/12 bg-[#070A12] p-4 font-sans text-sm leading-relaxed text-[#F4F6FB]">
-                {submittedDraft}
-              </pre>
-
               <div className="flex flex-wrap items-center gap-3">
-                <a
-                  href={mailtoHref}
-                  className="cobalt-btn-primary inline-flex items-center gap-2 rounded-lg px-4 py-2.5 text-sm font-medium text-white transition-all"
-                >
-                  <Mail className="h-4 w-4" />
-                  Kirim lewat Email
-                </a>
                 <button
                   type="button"
-                  onClick={handleCopy}
-                  className="inline-flex items-center gap-2 rounded-lg border border-white/14 bg-white/[0.05] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/[0.1]"
+                  onClick={() => setSavedSubmission(null)}
+                  className="cobalt-btn-primary rounded-lg px-4 py-2.5 text-sm font-medium text-white"
                 >
-                  {copied ? <Check className="h-4 w-4 text-[#7AA5FF]" /> : <Copy className="h-4 w-4" />}
-                  {copied ? 'Tersalin' : 'Salin Ringkasan'}
+                  Ajukan Karya Lain
                 </button>
                 <button
                   type="button"
-                  onClick={() => setSubmittedDraft('')}
-                  className="text-sm font-medium text-[#A6B0C3] underline-offset-4 hover:text-white hover:underline"
+                  onClick={handleCopySummary}
+                  className="inline-flex items-center gap-2 rounded-lg border border-white/14 bg-white/[0.05] px-4 py-2.5 text-sm font-medium text-white hover:bg-white/[0.1]"
                 >
-                  Ubah isian
+                  {copied ? <Check className="h-4 w-4 text-[#7AA5FF]" /> : <Copy className="h-4 w-4" />}
+                  {copied ? 'Tersalin' : 'Salin Ringkasan'}
                 </button>
               </div>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4" noValidate>
+              <div className="flex items-center justify-between gap-3 rounded-lg border border-white/[0.08] bg-white/[0.03] px-3.5 py-2 text-xs text-[#A6B0C3]">
+                <span className="truncate">
+                  Mengirim sebagai <strong className="text-white">{user.email}</strong>
+                </span>
+              </div>
+
               {error && (
                 <div
                   role="alert"
@@ -192,6 +314,7 @@ export function SubmissionModal({
                   <input
                     id="sub-name"
                     type="text"
+                    maxLength={80}
                     value={creatorName}
                     onChange={(e) => setCreatorName(e.target.value)}
                     placeholder="Contoh: Adi Nugroho"
@@ -224,9 +347,10 @@ export function SubmissionModal({
                 <input
                   id="sub-title"
                   type="text"
+                  maxLength={100}
                   value={workTitle}
                   onChange={(e) => setWorkTitle(e.target.value)}
-                  placeholder="Contoh: Template Rencana Konten Kuartalan"
+                  placeholder="Contoh: Jasa Clipping Video Pendek"
                   className={inputClass}
                 />
               </div>
@@ -239,6 +363,7 @@ export function SubmissionModal({
                   <input
                     id="sub-price"
                     type="text"
+                    maxLength={50}
                     value={priceLabel}
                     onChange={(e) => setPriceLabel(e.target.value)}
                     placeholder="Gratis / Mulai dari Rp150.000"
@@ -247,11 +372,12 @@ export function SubmissionModal({
                 </div>
                 <div>
                   <label htmlFor="sub-url" className="mb-1.5 block text-sm font-medium text-[#E2E8F4]">
-                    Tautan Karya
+                    Tautan Karya (wajib https://)
                   </label>
                   <input
                     id="sub-url"
                     type="url"
+                    maxLength={400}
                     value={workUrl}
                     onChange={(e) => setWorkUrl(e.target.value)}
                     placeholder="https://karyamu.id"
@@ -261,15 +387,49 @@ export function SubmissionModal({
               </div>
 
               <div>
+                <label htmlFor="sub-video-url" className="mb-1.5 block text-sm font-medium text-[#E2E8F4]">
+                  Link Video YouTube (opsional)
+                </label>
+                <input
+                  id="sub-video-url"
+                  type="url"
+                  maxLength={400}
+                  value={videoUrl}
+                  onChange={(e) => setVideoUrl(e.target.value)}
+                  placeholder="https://youtu.be/... atau https://www.youtube.com/watch?v=..."
+                  className={inputClass}
+                />
+                <p className="mt-1 text-xs text-[#8B96AC]">
+                  Kosongkan jika belum punya video demo asli. Isi hanya link video YouTube milikmu.
+                </p>
+              </div>
+
+              <div>
+                <label htmlFor="sub-audience" className="mb-1.5 block text-sm font-medium text-[#E2E8F4]">
+                  Untuk Siapa (opsional)
+                </label>
+                <input
+                  id="sub-audience"
+                  type="text"
+                  maxLength={300}
+                  value={audience}
+                  onChange={(e) => setAudience(e.target.value)}
+                  placeholder="Contoh: Pemilik UMKM, kreator konten, atau studio kecil"
+                  className={inputClass}
+                />
+              </div>
+
+              <div>
                 <label htmlFor="sub-summary" className="mb-1.5 block text-sm font-medium text-[#E2E8F4]">
                   Masalah yang Diselesaikan
                 </label>
                 <textarea
                   id="sub-summary"
                   rows={3}
+                  maxLength={800}
                   value={summary}
                   onChange={(e) => setSummary(e.target.value)}
-                  placeholder="Jelaskan secara singkat masalah utama dan siapa yang cocok memakai karya ini."
+                  placeholder="Jelaskan secara singkat masalah utama dan manfaat nyata karya ini (minimal 15 karakter)."
                   className="w-full rounded-lg border border-white/14 bg-white/[0.04] p-3 text-sm text-white placeholder:text-[#7E89A0] focus:border-[#5B8EFF] focus:outline-none"
                 />
               </div>
@@ -284,12 +444,50 @@ export function SubmissionModal({
                 </button>
                 <button
                   type="submit"
-                  className="cobalt-btn-primary rounded-lg px-5 py-2.5 text-sm font-medium text-white transition-all"
+                  disabled={submitting}
+                  className="cobalt-btn-primary inline-flex items-center gap-2 rounded-lg px-5 py-2.5 text-sm font-medium text-white transition-all disabled:opacity-60"
                 >
-                  Siapkan Draf Pengajuan
+                  <Send className="h-4 w-4" />
+                  {submitting ? 'Menyimpan…' : 'Kirim ke Kurasi'}
                 </button>
               </div>
             </form>
+          )}
+
+          {user && mySubmissions.length > 0 && (
+            <div className="mt-6 border-t border-white/[0.1] pt-5">
+              <div className="mb-3 flex items-center gap-2 text-xs font-semibold tracking-[0.08em] text-[#8B96AC]">
+                <Clock className="h-3.5 w-3.5 text-[#7AA5FF]" />
+                <span>RIWAYAT PENGAJUAN KAMU</span>
+              </div>
+              <div className="space-y-2.5">
+                {mySubmissions.slice(0, 5).map((item) => {
+                  const badge = STATUS_BADGE[item.status];
+                  return (
+                    <div
+                      key={item.id}
+                      className="rounded-lg border border-white/[0.08] bg-white/[0.025] px-3.5 py-3"
+                    >
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <p className="text-sm font-medium text-white">{item.workTitle}</p>
+                        <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${badge.cls}`}>
+                          {badge.label}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-xs text-[#9AA4B8]">
+                        {item.priceLabel}
+                        {item.createdAtLabel ? ` · ${item.createdAtLabel}` : ''}
+                      </p>
+                      {item.adminNote && (
+                        <p className="mt-2 border-l-2 border-[#5B8EFF]/60 pl-2.5 text-xs text-[#C6D2EA]">
+                          Catatan admin: {item.adminNote}
+                        </p>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           )}
         </div>
       </div>

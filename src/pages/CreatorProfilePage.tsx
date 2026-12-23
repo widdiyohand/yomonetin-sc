@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, Globe, Instagram, Mail, MessageCircle } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Globe, Instagram, MessageCircle } from 'lucide-react';
 import type { ShowcaseData } from '../types/showcase';
 import {
   getCategoryBySlug,
@@ -56,20 +56,12 @@ export function CreatorProfilePage({
           primary: true,
         }
       : null,
-    creator.contact.email
-      ? {
-          label: 'Email',
-          href: `mailto:${creator.contact.email}`,
-          icon: Mail,
-          primary: !creator.contact.whatsapp,
-        }
-      : null,
     creator.contact.instagram && isValidSafeUrl(creator.contact.instagram)
       ? {
           label: 'Instagram',
           href: creator.contact.instagram,
           icon: Instagram,
-          primary: false,
+          primary: !creator.contact.whatsapp,
         }
       : null,
     creator.contact.website && isValidSafeUrl(creator.contact.website)
@@ -83,7 +75,7 @@ export function CreatorProfilePage({
   ].filter(Boolean) as {
     label: string;
     href: string;
-    icon: typeof Mail;
+    icon: typeof MessageCircle;
     primary: boolean;
   }[];
 
@@ -111,6 +103,14 @@ export function CreatorProfilePage({
                   <span>{creator.city}</span>
                   <span aria-hidden="true">·</span>
                   <span>{works.length} karya di etalase</span>
+                  {creator.isSample && (
+                    <>
+                      <span aria-hidden="true">·</span>
+                      <span className="rounded border border-amber-300/40 bg-amber-500/12 px-2 py-0.5 text-[11px] font-medium text-amber-200">
+                        Contoh
+                      </span>
+                    </>
+                  )}
                 </div>
 
                 <h1 className="mt-2 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">

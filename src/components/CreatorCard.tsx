@@ -31,8 +31,13 @@ export function CreatorCard({ creator, workCount, onOpenCreator }: CreatorCardPr
             {creator.specialty}
           </p>
 
-          <p className="mt-3 text-xs tabular-nums text-[#7E89A0]">
-            {creator.city} · {workCount} karya
+          <p className="mt-3 flex flex-wrap items-center gap-2 text-xs tabular-nums text-[#7E89A0]">
+            <span>{creator.city} · {workCount} karya</span>
+            {creator.isSample && (
+              <span className="rounded border border-amber-300/40 bg-amber-500/12 px-1.5 py-0.5 text-[10px] font-medium text-amber-200">
+                Contoh
+              </span>
+            )}
           </p>
         </div>
       </button>

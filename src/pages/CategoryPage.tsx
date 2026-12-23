@@ -34,7 +34,7 @@ export function CategoryPage({
     ? {
         slug: 'semua',
         name: 'Semua Karya',
-        description: `Menjelajahi seluruh ${data.works.length} produk digital, jasa, template, kelas, dan AI tools siap pakai dari kreator member Monetin.`,
+        description: `Menjelajahi seluruh ${data.works.length} produk digital, jasa, template, kelas, dan AI tools siap pakai dari kreator member monetin.`,
       }
     : getCategoryBySlug(data, categorySlug);
 

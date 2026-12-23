@@ -132,7 +132,7 @@ export function HomePage({
             onSelect={onSelectCategory}
           />
           <p className="mt-6 text-center text-xs tracking-[0.02em] text-[#8E9AB2]">
-            Kurasi langsung member Monetin
+            Kurasi langsung member monetin
             <span aria-hidden="true" className="mx-2.5 text-white/20">·</span>
             Tanpa rating atau angka penjualan palsu
             <span aria-hidden="true" className="mx-2.5 text-white/20">·</span>
@@ -270,34 +270,36 @@ export function HomePage({
             </div>
           </section>
 
-          {/* Section 3: Video Demo */}
-          <section
-            id="video-demo"
-            className="mx-auto max-w-6xl scroll-mt-20 border-t border-white/[0.08] px-4 py-16 sm:px-6 lg:px-8"
-          >
-            <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-              <div>
-                <p className="text-xs font-semibold tracking-[0.16em] text-[#7AA5FF]">
-                  PRATINJAU LANGSUNG
-                </p>
-                <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
-                  Video Demo
-                </h2>
-                <p className="mt-2 text-sm text-[#9AA4B8] sm:text-[15px]">
-                  Cuplikan singkat untuk melihat langsung bagaimana karya bekerja sebelum memutuskan.
-                </p>
+          {/* Section 3: Video Demo (only shown when at least one real YouTube video exists) */}
+          {videoDemos.length > 0 && (
+            <section
+              id="video-demo"
+              className="mx-auto max-w-6xl scroll-mt-20 border-t border-white/[0.08] px-4 py-16 sm:px-6 lg:px-8"
+            >
+              <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="text-xs font-semibold tracking-[0.16em] text-[#7AA5FF]">
+                    PRATINJAU LANGSUNG
+                  </p>
+                  <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
+                    Video Demo
+                  </h2>
+                  <p className="mt-2 text-sm text-[#9AA4B8] sm:text-[15px]">
+                    Cuplikan singkat untuk melihat langsung bagaimana karya bekerja sebelum memutuskan.
+                  </p>
+                </div>
+                <span className="text-xs font-medium tabular-nums text-[#8B96AC]">
+                  {videoDemos.length} demo tersedia
+                </span>
               </div>
-              <span className="text-xs font-medium tabular-nums text-[#8B96AC]">
-                {videoDemos.length} demo tersedia
-              </span>
-            </div>
 
-            <div className="grid gap-6 sm:grid-cols-2">
-              {videoDemos.map((entry) => (
-                <VideoCard key={entry.work.id} entry={entry} onPlay={onPlayVideo} />
-              ))}
-            </div>
-          </section>
+              <div className="grid gap-6 sm:grid-cols-2">
+                {videoDemos.map((entry) => (
+                  <VideoCard key={entry.work.id} entry={entry} onPlay={onPlayVideo} />
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Section 4: Kenalan dengan Kreator */}
           <section
@@ -307,7 +309,7 @@ export function HomePage({
             <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold tracking-[0.16em] text-[#7AA5FF]">
-                  KOMUNITAS MONETIN
+                  KOMUNITAS monetin
                 </p>
                 <h2 className="mt-2 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
                   Kenalan dengan Kreator

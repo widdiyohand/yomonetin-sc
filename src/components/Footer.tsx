@@ -22,7 +22,7 @@ export function Footer({
         <div className="flex flex-col items-start justify-between gap-8 border-b border-white/[0.1] pb-12 lg:flex-row lg:items-end">
           <div className="max-w-xl">
             <p className="text-xs font-semibold tracking-[0.16em] text-[#7AA5FF]">
-              UNTUK MEMBER MONETIN
+              UNTUK MEMBER monetin
             </p>
             <h2 className="mt-3 font-serif text-3xl font-medium tracking-tight text-white sm:text-4xl">
               {site.footerTitle}
@@ -51,7 +51,7 @@ export function Footer({
               {site.brandName}
             </button>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#9AA4B8]">
-              Etalase direktori untuk menemukan produk digital, jasa, template, dan tools dari kreator member Monetin.
+              Etalase direktori untuk menemukan produk digital, jasa, template, dan tools dari kreator member monetin.
             </p>
           </div>
 
@@ -94,8 +94,15 @@ export function Footer({
           </div>
         </div>
 
-        <div className="mt-12 border-t border-white/[0.1] pt-6 text-xs text-[#9AA4B8]">
-          {site.copyright}
+        <div className="mt-12 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.1] pt-6 text-xs text-[#9AA4B8]">
+          <span>{site.copyright}</span>
+          <button
+            type="button"
+            onClick={() => onNavigate({ page: 'admin' })}
+            className="text-[#8B96AC] underline-offset-4 transition-colors hover:text-white hover:underline"
+          >
+            Admin
+          </button>
         </div>
       </div>
     </footer>

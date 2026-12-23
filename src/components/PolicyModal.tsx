@@ -21,7 +21,7 @@ export function PolicyModal({ policy, onClose }: PolicyModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="policy-modal-title"
@@ -60,7 +60,7 @@ export function PolicyModal({ policy, onClose }: PolicyModalProps) {
                 <h3 className="font-serif text-lg font-medium text-white">
                   {section.heading}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-[#A6B0C3]">
+                <p className="mt-1.5 whitespace-pre-line text-sm leading-relaxed text-[#A6B0C3]">
                   {section.body}
                 </p>
               </div>

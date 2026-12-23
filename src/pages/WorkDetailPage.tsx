@@ -14,9 +14,10 @@ import {
   getCreatorWorkCount,
   getOtherWorksByCreator,
   getWorkBySlug,
-  isValidSafeUrl,
+  isValidHttpsUrl,
   type VideoDemoEntry,
 } from '../utils/showcase';
+import { getYouTubeEmbedUrl } from '../utils/securityValidation';
 import { ArtworkMedia } from '../components/ArtworkMedia';
 import { CreatorAvatar } from '../components/CreatorAvatar';
 import { WorkCard } from '../components/WorkCard';
@@ -89,7 +90,11 @@ export function WorkDetailPage({
   const activeSlide = gallery[Math.min(activeSlideIndex, gallery.length - 1)];
   const otherWorks = getOtherWorksByCreator(data, creator.id, work.id);
   const creatorWorkCount = getCreatorWorkCount(data, creator.id);
-  const safeCtaUrl = isValidSafeUrl(work.ctaUrl) ? work.ctaUrl : '#';
+  const isSample = Boolean(work.isSample);
+  const hasValidRealUrl = !isSample && isValidHttpsUrl(work.ctaUrl);
+  const safeCtaUrl = hasValidRealUrl ? work.ctaUrl.trim() : '';
+  const youtubeEmbedUrl = getYouTubeEmbedUrl(work.videoUrl);
+  const hasRealVideo = Boolean(youtubeEmbedUrl);
 
   const handleCopyLink = async () => {
     try {
@@ -139,14 +144,14 @@ export function WorkDetailPage({
                 alt={activeSlide.caption || work.title}
                 aspectClass="aspect-[16/10]"
               />
-              {work.videoDemo && (
+              {hasRealVideo && (
                 <button
                   type="button"
                   onClick={() => onPlayVideo({ work, creator, category })}
                   className="absolute bottom-4 right-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0A132C]/85 px-4 py-2 text-xs font-medium text-white shadow-[0_0_24px_rgba(46,102,245,0.45)] backdrop-blur-md transition-all hover:scale-[1.03] hover:bg-[#2E66F5]"
                 >
                   <Play className="h-3.5 w-3.5 fill-current" />
-                  <span>Putar Video Demo ({work.videoDemo.duration})</span>
+                  <span>Putar Video Demo</span>
                 </button>
               )}
             </div>
@@ -223,29 +228,47 @@ export function WorkDetailPage({
               </ul>
             </section>
 
-            {work.videoDemo && (
+            {hasRealVideo && youtubeEmbedUrl && (
               <section className="py-8">
-                <div className="flex flex-wrap items-baseline justify-between gap-2">
-                  <h2 className="font-serif text-2xl font-medium text-white">
-                    Ringkasan Video Demo
-                  </h2>
-                  <span className="text-xs font-medium tabular-nums text-[#8EB4FF]">
-                    Durasi {work.videoDemo.duration}
-                  </span>
+                <h2 className="font-serif text-2xl font-medium text-white">
+                  Video Demo
+                </h2>
+                {work.videoDemo?.summary && (
+                  <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#9AA4B8]">
+                    {work.videoDemo.summary}
+                  </p>
+                )}
+                <div className="mt-4 overflow-hidden rounded-2xl border border-white/[0.1] bg-[#050609]">
+                  <div className="aspect-[16/9] w-full">
+                    <iframe
+                      src={youtubeEmbedUrl}
+                      title={work.videoDemo?.title || work.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      allowFullScreen
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      className="h-full w-full border-0"
+                    />
+                  </div>
                 </div>
+              </section>
+            )}
+
+            {work.videoDemo && work.videoDemo.chapters.length > 0 && (
+              <section className="py-8">
+                <h2 className="font-serif text-2xl font-medium text-white">
+                  Ringkasan Cara Kerja
+                </h2>
                 <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#9AA4B8]">
                   {work.videoDemo.summary}
                 </p>
                 <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                  {work.videoDemo.chapters.map((chapter) => (
-                    <button
-                      key={chapter.timestamp}
-                      type="button"
-                      onClick={() => onPlayVideo({ work, creator, category })}
-                      className="showcase-card rounded-xl p-4 text-left transition-all duration-150 hover:-translate-y-0.5"
+                  {work.videoDemo.chapters.map((chapter, idx) => (
+                    <div
+                      key={`${chapter.title}-${idx}`}
+                      className="showcase-card rounded-xl p-4 text-left"
                     >
                       <span className="text-xs font-medium tabular-nums text-[#7AA5FF]">
-                        {chapter.timestamp}
+                        {String(idx + 1).padStart(2, '0')}
                       </span>
                       <p className="mt-1 text-sm font-medium leading-snug text-white">
                         {chapter.title}
@@ -253,7 +276,7 @@ export function WorkDetailPage({
                       <p className="mt-1 text-xs leading-relaxed text-[#9AA4B8]">
                         {chapter.description}
                       </p>
-                    </button>
+                    </div>
                   ))}
                 </div>
               </section>
@@ -282,6 +305,14 @@ export function WorkDetailPage({
                   </span>
                 </>
               )}
+              {isSample && (
+                <>
+                  <span aria-hidden="true">·</span>
+                  <span className="rounded-md border border-amber-300/45 bg-amber-500/15 px-1.5 py-0.5 text-[10px] font-medium text-amber-200">
+                    Contoh
+                  </span>
+                </>
+              )}
             </div>
 
             <h1 className="mt-3 text-balance font-serif text-2xl font-medium leading-tight text-white sm:text-[1.7rem]">
@@ -300,17 +331,28 @@ export function WorkDetailPage({
             </div>
 
             <div className="mt-6 space-y-2.5">
-              <a
-                href={safeCtaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="cobalt-btn-primary flex h-12 w-full items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold text-white transition-all duration-150"
-              >
-                <span>{work.ctaLabel}</span>
-                <ArrowUpRight className="h-4 w-4" />
-              </a>
+              {hasValidRealUrl ? (
+                <a
+                  href={safeCtaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cobalt-btn-primary flex h-12 w-full items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold text-white transition-all duration-150"
+                >
+                  <span>{work.ctaLabel}</span>
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  disabled
+                  aria-disabled="true"
+                  className="flex h-12 w-full cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-white/14 bg-white/[0.06] px-5 text-sm font-semibold text-[#8B96AC]"
+                >
+                  Belum tersedia
+                </button>
+              )}
 
-              {work.videoDemo && (
+              {hasRealVideo && (
                 <button
                   type="button"
                   onClick={() => onPlayVideo({ work, creator, category })}
@@ -341,7 +383,9 @@ export function WorkDetailPage({
             </div>
 
             <p className="mt-4 text-xs leading-relaxed text-[#8B96AC]">
-              Transaksi berlangsung langsung di halaman resmi milik {creator.name} tanpa biaya tambahan dari etalase.
+              {isSample
+                ? 'Karya ini ditandai sebagai data contoh untuk pratinjau tampilan etalase.'
+                : `Transaksi berlangsung langsung di halaman resmi milik ${creator.name} tanpa biaya tambahan dari etalase.`}
             </p>
 
             {/* Creator Info Block */}
@@ -411,15 +455,26 @@ export function WorkDetailPage({
               {work.priceLabel}
             </p>
           </div>
-          <a
-            href={safeCtaUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="cobalt-btn-primary inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-4 text-sm font-semibold text-white"
-          >
-            <span>{work.ctaLabel}</span>
-            <ArrowUpRight className="h-4 w-4" />
-          </a>
+          {hasValidRealUrl ? (
+            <a
+              href={safeCtaUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="cobalt-btn-primary inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-4 text-sm font-semibold text-white"
+            >
+              <span>{work.ctaLabel}</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
+          ) : (
+            <button
+              type="button"
+              disabled
+              aria-disabled="true"
+              className="inline-flex h-10 shrink-0 cursor-not-allowed items-center whitespace-nowrap rounded-lg border border-white/14 bg-white/[0.06] px-4 text-sm font-semibold text-[#8B96AC]"
+            >
+              Belum tersedia
+            </button>
+          )}
         </div>
       </div>
     </main>

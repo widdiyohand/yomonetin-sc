@@ -5,10 +5,14 @@ import {
   buildHashRoute,
   getCategoryBySlug,
   getCreatorBySlug,
+  getVideoDemos,
   getWorkBySlug,
   parseHashRoute,
   type VideoDemoEntry,
 } from './utils/showcase';
+import { fetchPublishedCatalog } from './services/showcaseDb';
+import { FirebaseProvider } from './context/FirebaseProvider';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { VideoDemoModal } from './components/VideoDemoModal';
@@ -18,10 +22,12 @@ import { HomePage } from './pages/HomePage';
 import { CategoryPage } from './pages/CategoryPage';
 import { WorkDetailPage } from './pages/WorkDetailPage';
 import { CreatorProfilePage } from './pages/CreatorProfilePage';
+import { AdminPage } from './pages/AdminPage';
 
-const showcaseData = rawShowcaseData as ShowcaseData;
+const baseShowcaseData = rawShowcaseData as ShowcaseData;
 
-export default function App() {
+function ShowcaseShell() {
+  const [showcaseData, setShowcaseData] = useState<ShowcaseData>(baseShowcaseData);
   const [route, setRoute] = useState<RouteState>(() =>
     parseHashRoute(window.location.hash)
   );
@@ -30,9 +36,25 @@ export default function App() {
   const [submitOpen, setSubmitOpen] = useState(false);
   const [activePolicy, setActivePolicy] = useState<PolicyDoc | null>(null);
 
+  const refreshCatalog = useCallback(async () => {
+    const live = await fetchPublishedCatalog(baseShowcaseData);
+    setShowcaseData({
+      ...baseShowcaseData,
+      works: live.works,
+      creators: live.creators,
+    });
+  }, []);
+
+  useEffect(() => {
+    void refreshCatalog();
+  }, [refreshCatalog]);
+
   useEffect(() => {
     const onHashChange = () => {
       setRoute(parseHashRoute(window.location.hash));
+      setSubmitOpen(false);
+      setActiveVideo(null);
+      setActivePolicy(null);
       window.scrollTo({ top: 0, behavior: 'auto' });
     };
     window.addEventListener('hashchange', onHashChange);
@@ -42,7 +64,7 @@ export default function App() {
   useEffect(() => {
     const brand = showcaseData.site.brandName;
     if (route.page === 'home') {
-      document.title = `${brand} — Etalase Karya Member Monetin`;
+      document.title = `${brand} — Etalase Karya Member monetin`;
     } else if (route.page === 'category') {
       const catName =
         route.slug === 'semua'
@@ -55,8 +77,10 @@ export default function App() {
     } else if (route.page === 'creator') {
       const creatorName = getCreatorBySlug(showcaseData, route.slug)?.name ?? 'Profil Kreator';
       document.title = `${creatorName} — ${brand}`;
+    } else if (route.page === 'admin') {
+      document.title = `Admin — ${brand}`;
     }
-  }, [route]);
+  }, [route, showcaseData]);
 
   const navigate = useCallback((nextRoute: RouteState, scrollToId?: string) => {
     const nextHash = buildHashRoute(nextRoute);
@@ -64,6 +88,9 @@ export default function App() {
       window.location.hash = nextHash;
     }
     setRoute(nextRoute);
+    setSubmitOpen(false);
+    setActiveVideo(null);
+    setActivePolicy(null);
 
     if (nextRoute.page === 'home' && !scrollToId) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -71,7 +98,6 @@ export default function App() {
     }
 
     if (scrollToId) {
-      // Wait one paint for HomePage sections to mount when coming from subpages
       window.setTimeout(() => {
         const el = document.getElementById(scrollToId);
         if (el) {
@@ -114,11 +140,19 @@ export default function App() {
     navigate({ page: 'home' });
   }, [navigate]);
 
+  const handleOpenPrivacyPolicy = useCallback(() => {
+    const policy = showcaseData.site.policies.find((p) => p.slug === 'kebijakan-privasi');
+    if (policy) setActivePolicy(policy);
+  }, [showcaseData.site.policies]);
+
+  const hasVideoDemos = getVideoDemos(showcaseData).length > 0;
+
   return (
     <div className="flex min-h-svh flex-col bg-[#050609] text-[#F4F6FB]">
       <Header
         brandName={showcaseData.site.brandName}
         route={route}
+        hasVideoDemos={hasVideoDemos}
         onNavigate={navigate}
         onOpenSubmit={() => setSubmitOpen(true)}
       />
@@ -166,6 +200,15 @@ export default function App() {
             onOpenWork={handleOpenWork}
           />
         )}
+
+        {route.page === 'admin' && (
+          <AdminPage
+            baseData={baseShowcaseData}
+            onGoHome={handleGoHome}
+            onCatalogChanged={refreshCatalog}
+            onOpenPrivacyPolicy={handleOpenPrivacyPolicy}
+          />
+        )}
       </div>
 
       <Footer
@@ -187,6 +230,7 @@ export default function App() {
         site={showcaseData.site}
         categories={showcaseData.categories}
         onClose={() => setSubmitOpen(false)}
+        onOpenPrivacyPolicy={handleOpenPrivacyPolicy}
       />
 
       <PolicyModal
@@ -194,5 +238,15 @@ export default function App() {
         onClose={() => setActivePolicy(null)}
       />
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <ErrorBoundary>
+      <FirebaseProvider>
+        <ShowcaseShell />
+      </FirebaseProvider>
+    </ErrorBoundary>
   );
 }

@@ -5,11 +5,12 @@ import type { RouteState } from '../types/showcase';
 interface HeaderProps {
   brandName: string;
   route: RouteState;
+  hasVideoDemos: boolean;
   onNavigate: (route: RouteState, scrollToId?: string) => void;
   onOpenSubmit: () => void;
 }
 
-export function Header({ brandName, route, onNavigate, onOpenSubmit }: HeaderProps) {
+export function Header({ brandName, route, hasVideoDemos, onNavigate, onOpenSubmit }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleNavClick = (target: RouteState, scrollToId?: string) => {
@@ -28,11 +29,15 @@ export function Header({ brandName, route, onNavigate, onOpenSubmit }: HeaderPro
       isActive: route.page === 'category' || route.page === 'work',
       action: () => handleNavClick({ page: 'home' }, 'karya-unggulan'),
     },
-    {
-      label: 'Video Demo',
-      isActive: false,
-      action: () => handleNavClick({ page: 'home' }, 'video-demo'),
-    },
+    ...(hasVideoDemos
+      ? [
+          {
+            label: 'Video Demo',
+            isActive: false,
+            action: () => handleNavClick({ page: 'home' }, 'video-demo'),
+          },
+        ]
+      : []),
     {
       label: 'Kreator',
       isActive: route.page === 'creator',

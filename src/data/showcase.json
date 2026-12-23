@@ -1,11 +1,11 @@
 {
   "site": {
-    "brandName": "Yo Monetine Showcase",
-    "heroKicker": "YO MONETINE SHOWCASE",
+    "brandName": "yomonetin-showcase",
+    "heroKicker": "yomonetin-showcase",
     "heroTitleBefore": "Etalase karya",
     "heroTitleItalic": "pilihan",
-    "heroTitleAfter": "member Monetin",
-    "heroSubtitle": "Kumpulan produk digital, jasa, template, dan tools siap pakai yang dirancang langsung oleh kreator Monetin untuk membantu bisnismu bertumbuh.",
+    "heroTitleAfter": "member monetin",
+    "heroSubtitle": "Kumpulan produk digital, jasa, template, dan tools siap pakai yang dirancang langsung oleh kreator monetin untuk membantu bisnismu bertumbuh.",
     "searchPlaceholder": "Cari nama karya, kreator, atau kata kunci…",
     "featuredLabel": "Unggulan",
     "footerTitle": "Pajang karyamu di sini",
@@ -13,12 +13,12 @@
     "footerCtaLabel": "Ajukan Karya",
     "submissionEmail": "kurasi@monetin-showcase.id",
     "submissionCriteria": [
-      "Karya orisinal milik member aktif Monetin dan sudah siap digunakan atau dipesan.",
+      "Karya orisinal milik member aktif monetin dan sudah siap digunakan atau dipesan.",
       "Memiliki halaman tujuan yang aktif (tautan pembelian, demo, atau kontak langsung).",
       "Dilengkapi deskripsi jujur mengenai masalah yang diselesaikan dan apa saja yang didapat.",
       "Menggunakan visual yang rapi dan tidak menyertakan klaim berlebihan atau testimoni palsu."
     ],
-    "copyright": "© 2026 Yo Monetine Showcase. Dikurasi untuk komunitas kreator Indonesia.",
+    "copyright": "© 2026 yomonetin-showcase. Dikurasi untuk komunitas kreator Indonesia.",
     "policies": [
       {
         "slug": "kebijakan-kurasi",
@@ -59,16 +59,32 @@
       {
         "slug": "kebijakan-privasi",
         "title": "Kebijakan Privasi",
-        "updatedAt": "Desember 2026",
-        "summary": "Kami menjaga penjelajahan tetap ringan tanpa pelacakan iklan pihak ketiga yang mengganggu.",
+        "updatedAt": "23 Desember 2026",
+        "summary": "Kebijakan ini menjelaskan data yang benar-benar diambil dan disimpan oleh yomonetin-showcase berdasarkan cara kerja aplikasi saat ini. Pengelola layanan: [NAMA PENGELOLA] · Kontak: [EMAIL KONTAK].",
         "sections": [
           {
-            "heading": "Penggunaan Data Lokal",
-            "body": "Pencarian, penyaringan kategori, dan penjelajahan etalase berjalan langsung di perangkatmu tanpa menyimpan riwayat pribadi ke server eksternal."
+            "heading": "Data yang Kami Ambil",
+            "body": "• Pengunjung tanpa login: Aplikasi ini tidak meminta data pribadi, tidak memasang kode analitik/iklan (Google Analytics tidak aktif), dan tidak menyimpan riwayat pencarian ke database.\n• Saat masuk dengan Google (Firebase Authentication): Kami menerima ID unik akun (uid), alamat email Google, status verifikasi email, dan nama tampilan dari Google. Nama tampilan dipakai otomatis untuk mengisi kolom Nama Kreator pada formulir pengajuan. Kami tidak meminta izin tambahan seperti akses Google Drive, Gmail, atau Kontak.\n• Saat mengirim formulir pengajuan karya: Kami menyimpan ID akun (uid), email Google pengirim, nama kreator, kategori, nama karya, harga, tautan karya, link video YouTube (opsional), penjelasan masalah yang diselesaikan, target pengguna (opsional), status pengajuan, catatan admin, dan waktu pengajuan.\n• Saat admin mengelola etalase: Data karya dan profil kreator publik (nama, keahlian, kota, bio, inisial/warna avatar, daftar skill, serta kontak opsional WhatsApp, Instagram, atau website). Alamat email kreator tidak disimpan di profil publik.\n• Catatan teknis di browser: Jika terjadi gangguan saat mengakses database, kode aplikasi mencatat pesan error beserta ID akun, email, status verifikasi, dan info penyedia login ke konsol browser perangkatmu sendiri (tidak dikirim ke server analitik pihak ketiga)."
           },
           {
-            "heading": "Pengajuan Karya",
-            "body": "Data yang kamu kirim saat mengajukan karya melalui formulir panduan hanya digunakan untuk meninjau kelayakan dan menghubungi kamu terkait status kurasi."
+            "heading": "Tujuan Penggunaan Data",
+            "body": "• Memastikan pengajuan karya benar-benar berasal dari akun Google yang terverifikasi.\n• Menampilkan kembali riwayat dan status pengajuan kepada pemilik akun tersebut.\n• Membantu admin memeriksa, memberi catatan revisi, menyetujui, atau menolak karya yang diajukan.\n• Memverifikasi akses khusus halaman admin berdasarkan daftar email admin.\n• Menampilkan karya yang sudah disetujui dan profil publik kreator kepada pengunjung."
+          },
+          {
+            "heading": "Tempat Penyimpanan & Layanan Pihak Ketiga",
+            "body": "• Data akun login dikelola melalui Firebase Authentication milik Google.\n• Data pengajuan, karya, dan profil kreator disimpan di database Cloud Firestore milik Google (project: igneous-spring-tm2sj).\n• Untuk menjaga sesi login tetap aktif, Firebase Authentication dapat menyimpan informasi sesi di penyimpanan browser perangkatmu.\n• Halaman juga memuat huruf dari Google Fonts (fonts.googleapis.com dan fonts.gstatic.com). Jika sebuah karya asli menyertakan link video YouTube valid, pemutar YouTube (youtube-nocookie.com) dan gambar pratinjau (i.ytimg.com) akan dimuat dari server YouTube/Google.\n• Lokasi fisik server dan kebijakan retensi internal Google/Firebase, Google Fonts, YouTube, serta penyedia hosting tidak tercantum di dalam kode aplikasi ini."
+          },
+          {
+            "heading": "Siapa yang Bisa Melihat Data Kamu",
+            "body": "• Pengunjung tanpa login: Hanya bisa melihat karya berstatus tayang dan profil kreator publik. Alamat email member/pengirim pengajuan dan pengajuan yang belum disetujui tidak dapat dilihat pengunjung.\n• Member yang sudah login: Hanya bisa melihat pengajuannya sendiri (termasuk status dan catatan admin), tidak bisa melihat pengajuan milik member lain, dan tidak bisa mengubah status atau menjadikan dirinya admin.\n• Admin (akun dengan email Google terverifikasi di daftar admin): Bisa melihat seluruh pengajuan beserta email pengirimnya, menyetujui/menolak pengajuan, serta mengubah atau menghapus karya, profil kreator, dan pengajuan."
+          },
+          {
+            "heading": "Berapa Lama Data Disimpan",
+            "body": "Lama penyimpanan: [LAMA PENYIMPANAN — perlu ditetapkan pengelola, misalnya: selama akun aktif, dan dihapus maksimal 30 hari setelah diminta].\n\nDi dalam kode aplikasi saat ini belum ada fitur penghapusan otomatis berdasarkan batas waktu."
+          },
+          {
+            "heading": "Cara Meminta Data Diubah atau Dihapus",
+            "body": "Saat ini aplikasi belum menyediakan tombol bagi member untuk mengubah atau menghapus pengajuan maupun akun secara mandiri. Untuk meminta perubahan atau penghapusan data pengajuan, karya, atau profil kreator, hubungi [NAMA PENGELOLA] melalui email [EMAIL KONTAK]. Admin dapat mengubah atau menghapus data pengajuan, karya, dan profil kreator dari panel admin, sedangkan penghapusan akun login dilakukan oleh pengelola melalui konsol Firebase."
           }
         ]
       }
@@ -112,13 +128,18 @@
       "avatarBg": "#DCE5DE",
       "avatarInk": "#1B4332",
       "initials": "RP",
-      "skills": ["Sistem Notion", "SOP Studio", "Deck Presentasi", "Operasional Klien"],
+      "skills": [
+        "Sistem Notion",
+        "SOP Studio",
+        "Deck Presentasi",
+        "Operasional Klien"
+      ],
       "contact": {
-        "email": "raka@pratamasystem.id",
         "whatsapp": "https://wa.me/6281234567001",
         "instagram": "https://instagram.com/rakapratama.work",
         "website": "https://pratamasystem.id"
-      }
+      },
+      "isSample": true
     },
     {
       "id": "nadia-kusuma",
@@ -130,13 +151,18 @@
       "avatarBg": "#E8E4DA",
       "avatarInk": "#38352E",
       "initials": "NK",
-      "skills": ["Landing Page", "UI Design", "React & Tailwind", "Edukasi No-Code"],
+      "skills": [
+        "Landing Page",
+        "UI Design",
+        "React & Tailwind",
+        "Edukasi No-Code"
+      ],
       "contact": {
-        "email": "halo@nadiakusuma.dev",
         "whatsapp": "https://wa.me/6281234567002",
         "instagram": "https://instagram.com/nadiakusuma.ui",
         "website": "https://nadiakusuma.dev"
-      }
+      },
+      "isSample": true
     },
     {
       "id": "dimas-wijaya",
@@ -148,12 +174,17 @@
       "avatarBg": "#DFDFE3",
       "avatarInk": "#292D36",
       "initials": "DW",
-      "skills": ["Otomasi WhatsApp", "Prompt Engineering", "Workflow n8n/Make", "Riset Produk"],
+      "skills": [
+        "Otomasi WhatsApp",
+        "Prompt Engineering",
+        "Workflow n8n/Make",
+        "Riset Produk"
+      ],
       "contact": {
-        "email": "dimas@alurotomasi.id",
         "whatsapp": "https://wa.me/6281234567003",
         "website": "https://alurotomasi.id"
-      }
+      },
+      "isSample": true
     },
     {
       "id": "siti-rahmawati",
@@ -165,12 +196,17 @@
       "avatarBg": "#ECE1D8",
       "avatarInk": "#5A3825",
       "initials": "SR",
-      "skills": ["Identitas Brand", "Copywriting", "Audit Konversi", "Narasi Produk"],
+      "skills": [
+        "Identitas Brand",
+        "Copywriting",
+        "Audit Konversi",
+        "Narasi Produk"
+      ],
       "contact": {
-        "email": "siti@katadansistem.id",
         "whatsapp": "https://wa.me/6281234567004",
         "instagram": "https://instagram.com/sitirahma.brand"
-      }
+      },
+      "isSample": true
     },
     {
       "id": "bima-santoso",
@@ -182,12 +218,17 @@
       "avatarBg": "#E6E8DE",
       "avatarInk": "#364026",
       "initials": "BS",
-      "skills": ["Video Produk", "Fotografi Katalog", "Color Grading", "Arah Visual"],
+      "skills": [
+        "Video Produk",
+        "Fotografi Katalog",
+        "Color Grading",
+        "Arah Visual"
+      ],
       "contact": {
-        "email": "bima@bingkaikarsa.id",
         "instagram": "https://instagram.com/bimasantoso.lens",
         "website": "https://bingkaikarsa.id"
-      }
+      },
+      "isSample": true
     },
     {
       "id": "tari-handayani",
@@ -199,12 +240,17 @@
       "avatarBg": "#E3E5DF",
       "avatarInk": "#2B3A32",
       "initials": "TH",
-      "skills": ["Arus Kas UMKM", "Spreadsheet Bisnis", "Perencanaan Pajak", "Harga Jual"],
+      "skills": [
+        "Arus Kas UMKM",
+        "Spreadsheet Bisnis",
+        "Perencanaan Pajak",
+        "Harga Jual"
+      ],
       "contact": {
-        "email": "tari@ruangkas.id",
         "whatsapp": "https://wa.me/6281234567006",
         "instagram": "https://instagram.com/tarihandayani.kas"
-      }
+      },
+      "isSample": true
     }
   ],
   "works": [
@@ -231,7 +277,13 @@
         "Pencatat tagihan otomatis lengkap dengan template invoice ringkas.",
         "Video panduan pengaturan awal berdurasi 18 menit."
       ],
-      "tags": ["notion", "template", "manajemen proyek", "agensi", "klien"],
+      "tags": [
+        "notion",
+        "template",
+        "manajemen proyek",
+        "agensi",
+        "klien"
+      ],
       "gallery": [
         {
           "type": "image",
@@ -278,7 +330,8 @@
             "highlightMetric": "Invoice siap ekspor"
           }
         ]
-      }
+      },
+      "isSample": true
     },
     {
       "id": "kit-landing-page-studio",
@@ -303,7 +356,13 @@
         "Versi kode bersih React dan Tailwind siap pakai untuk pengembang.",
         "Checklist pengujian kecepatan dan keterbacaan di layar ponsel."
       ],
-      "tags": ["landing page", "template", "ui kit", "figma", "tailwind"],
+      "tags": [
+        "landing page",
+        "template",
+        "ui kit",
+        "figma",
+        "tailwind"
+      ],
       "gallery": [
         {
           "type": "image",
@@ -344,7 +403,8 @@
             "highlightMetric": "Mobile-ready"
           }
         ]
-      }
+      },
+      "isSample": true
     },
     {
       "id": "automasi-lead-whatsapp-ai",
@@ -369,7 +429,13 @@
         "Template spreadsheet pencatat prospek beserta status tindak lanjut.",
         "Panduan pemasangan langkah demi langkah tanpa istilah teknis membingungkan."
       ],
-      "tags": ["ai", "whatsapp", "otomasi", "workflow", "crm"],
+      "tags": [
+        "ai",
+        "whatsapp",
+        "otomasi",
+        "workflow",
+        "crm"
+      ],
       "gallery": [
         {
           "type": "image",
@@ -410,7 +476,8 @@
             "highlightMetric": "Zero copy-paste"
           }
         ]
-      }
+      },
+      "isSample": true
     },
     {
       "id": "jasa-identitas-brand-ringkas",
@@ -435,7 +502,13 @@
         "Sistem palet warna serta pasangan font siap pakai di Canva dan web.",
         "Dokumen Brand Guideline ringkas berformat PDF."
       ],
-      "tags": ["branding", "logo", "jasa", "identitas visual", "guideline"],
+      "tags": [
+        "branding",
+        "logo",
+        "jasa",
+        "identitas visual",
+        "guideline"
+      ],
       "gallery": [
         {
           "type": "image",
@@ -448,7 +521,8 @@
           "accent": "#473729",
           "caption": "Buku panduan singkat untuk menjaga konsistensi desain sehari-hari."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "jasa-video-produk-pendek",
@@ -473,7 +547,13 @@
         "Penyesuaian warna hangat natural dan tata teks subtitle yang bersih.",
         "2 kali kesempatan revisi minor."
       ],
-      "tags": ["video", "demo produk", "jasa", "showcase", "konten"],
+      "tags": [
+        "video",
+        "demo produk",
+        "jasa",
+        "showcase",
+        "konten"
+      ],
       "gallery": [
         {
           "type": "image",
@@ -514,7 +594,8 @@
             "highlightMetric": "Siap tayang"
           }
         ]
-      }
+      },
+      "isSample": true
     },
     {
       "id": "kalkulator-arus-kas-umkm",
@@ -539,7 +620,13 @@
         "Kategori biaya operasional yang sudah disesuaikan untuk bisnis di Indonesia.",
         "Lembar panduan singkat pengisian pertama dalam 10 menit."
       ],
-      "tags": ["keuangan", "spreadsheet", "gratis", "umkm", "arus kas"],
+      "tags": [
+        "keuangan",
+        "spreadsheet",
+        "gratis",
+        "umkm",
+        "arus kas"
+      ],
       "gallery": [
         {
           "type": "image",
@@ -552,7 +639,8 @@
           "accent": "#1B4332",
           "caption": "Lembar pencatatan harian sederhana yang langsung memperbarui laporan."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "playbook-copywriting-konversi",
@@ -578,7 +666,13 @@
         "Lembar kerja riset bahasa calon pembeli dari pertanyaan sehari-hari.",
         "Daftar kata yang sebaiknya dihindari agar tulisan tetap kredibel."
       ],
-      "tags": ["copywriting", "e-book", "produk digital", "penjualan", "menulis"],
+      "tags": [
+        "copywriting",
+        "e-book",
+        "produk digital",
+        "penjualan",
+        "menulis"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -586,7 +680,8 @@
           "accent": "#5A3825",
           "caption": "E-book editorial 78 halaman dengan studi kasus lokal."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "kelas-website-tanpa-coding",
@@ -612,7 +707,13 @@
         "Panduan memilih font, kontras warna, serta foto yang ringan dimuat.",
         "Akses pembaruan materi tanpa biaya tambahan."
       ],
-      "tags": ["kelas", "website", "portofolio", "desain web", "konten"],
+      "tags": [
+        "kelas",
+        "website",
+        "portofolio",
+        "desain web",
+        "konten"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -620,7 +721,8 @@
           "accent": "#1B4332",
           "caption": "Kurikulum 6 modul terstruktur dari sketsa hingga tayang."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "prompt-pack-riset-produk",
@@ -645,7 +747,13 @@
         "Contoh hasil keluaran sehingga kamu tahu cara menyuntingnya.",
         "Format Notion dan PDF agar mudah disalin kapan saja."
       ],
-      "tags": ["ai", "prompt", "riset", "gratis", "produk digital"],
+      "tags": [
+        "ai",
+        "prompt",
+        "riset",
+        "gratis",
+        "produk digital"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -653,7 +761,8 @@
           "accent": "#292D36",
           "caption": "Kartu prompt terstruktur yang bisa langsung disalin."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "template-deck-presentasi-klien",
@@ -678,7 +787,13 @@
         "Struktur alur narasi: masalah, pendekatan, hasil kerja, jadwal, dan investasi.",
         "Panduan singkat mengganti warna dan tipografi dalam 5 menit."
       ],
-      "tags": ["template", "presentasi", "proposal", "klien", "slide"],
+      "tags": [
+        "template",
+        "presentasi",
+        "proposal",
+        "klien",
+        "slide"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -686,7 +801,8 @@
           "accent": "#2C4236",
           "caption": "Tata letak slide bersih dengan hirarki visual yang tenang."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "workshop-foto-produk-ponsel",
@@ -711,7 +827,13 @@
         "Daftar properti latar murah yang mudah didapat di sekitar rumah.",
         "Preset penyesuaian warna natural untuk Lightroom Mobile."
       ],
-      "tags": ["kelas", "fotografi", "produk", "umkm", "konten"],
+      "tags": [
+        "kelas",
+        "fotografi",
+        "produk",
+        "umkm",
+        "konten"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -719,7 +841,8 @@
           "accent": "#3D4630",
           "caption": "Panduan komposisi dan arah cahaya jendela untuk produk lokal."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "perencana-pajak-freelancer",
@@ -744,7 +867,13 @@
         "Simulasi dana cadangan pajak pribadi berbasis proyeksi pendapatan.",
         "Panduan menyusun gaji bulanan tetap untuk arus kas pribadi yang lebih tenang."
       ],
-      "tags": ["keuangan", "pajak", "freelancer", "spreadsheet", "produk digital"],
+      "tags": [
+        "keuangan",
+        "pajak",
+        "freelancer",
+        "spreadsheet",
+        "produk digital"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -752,7 +881,8 @@
           "accent": "#2B3A32",
           "caption": "Tampilan alokasi pendapatan otomatis ke pos pajak dan operasional."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "jasa-audit-halaman-penjualan",
@@ -777,7 +907,13 @@
         "Ringkasan 5 prioritas perbaikan paling berdampak beserta contoh revisi kalimat.",
         "1 sesi tanya jawab singkat via chat dalam 7 hari setelah ulasan dikirim."
       ],
-      "tags": ["jasa", "audit", "landing page", "copywriting", "konversi"],
+      "tags": [
+        "jasa",
+        "audit",
+        "landing page",
+        "copywriting",
+        "konversi"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -785,7 +921,8 @@
           "accent": "#554336",
           "caption": "Laporan tertulis ringkas mendampingi rekaman ulasan layar."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "generator-brief-kreatif-ai",
@@ -810,7 +947,13 @@
         "Format keluaran otomatis: tujuan, target audiens, daftar deliverable, dan pertanyaan lanjutan.",
         "Panduan menjaga rahasia data klien saat memakai alat AI."
       ],
-      "tags": ["ai tools", "brief", "produktivitas", "agensi", "template"],
+      "tags": [
+        "ai tools",
+        "brief",
+        "produktivitas",
+        "agensi",
+        "template"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -818,7 +961,8 @@
           "accent": "#1B4332",
           "caption": "Alur konversi catatan rapat menjadi dokumen brief yang terstruktur."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "jasa-clipping-video-pendek",
@@ -844,7 +988,15 @@
         "Judul pembuka ringkas dan penyesuaian suara dasar agar jernih di ponsel.",
         "1 kali kesempatan revisi minor per paket."
       ],
-      "tags": ["jasa", "clipping", "video pendek", "reels", "tiktok", "shorts", "editing"],
+      "tags": [
+        "jasa",
+        "clipping",
+        "video pendek",
+        "reels",
+        "tiktok",
+        "shorts",
+        "editing"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -852,7 +1004,8 @@
           "accent": "#2E66F5",
           "caption": "Seleksi momen penting dan pemotongan timeline untuk format vertikal 9:16."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "jasa-prompting-ai-bisnis",
@@ -878,7 +1031,14 @@
         "Panduan variabel isian serta contoh output sebelum dan sesudah penyempurnaan.",
         "Pendampingan penyesuaian selama 7 hari setelah serah terima."
       ],
-      "tags": ["jasa", "prompting", "prompt engineering", "ai", "produktivitas", "copywriting"],
+      "tags": [
+        "jasa",
+        "prompting",
+        "prompt engineering",
+        "ai",
+        "produktivitas",
+        "copywriting"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -886,7 +1046,8 @@
           "accent": "#2E66F5",
           "caption": "Arsitektur prompt berlapis dengan aturan nada bahasa dan format keluaran tetap."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "jasa-workflow-automation",
@@ -912,7 +1073,15 @@
         "Pengujian menyeluruh termasuk penanganan pesan eror dasar.",
         "Video panduan pemakaian dan dokumentasi agar tim mudah merawatnya."
       ],
-      "tags": ["jasa", "workflow automation", "workflow", "otomasi", "n8n", "make", "integrasi"],
+      "tags": [
+        "jasa",
+        "workflow automation",
+        "workflow",
+        "otomasi",
+        "n8n",
+        "make",
+        "integrasi"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -920,7 +1089,8 @@
           "accent": "#2E66F5",
           "caption": "Koneksi otomatis antara formulir masuk, CRM, notifikasi tim, dan laporan harian."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "jasa-scraping-data-web",
@@ -946,7 +1116,15 @@
         "File hasil dalam format Google Sheets, Excel, atau CSV siap analisis.",
         "Ringkasan struktur kolom dan catatan tanggal pengambilan data."
       ],
-      "tags": ["jasa", "scraping", "data", "riset pasar", "spreadsheet", "csv", "ekstraksi data"],
+      "tags": [
+        "jasa",
+        "scraping",
+        "data",
+        "riset pasar",
+        "spreadsheet",
+        "csv",
+        "ekstraksi data"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -954,7 +1132,8 @@
           "accent": "#2E66F5",
           "caption": "Alur ekstraksi data publik terstruktur langsung menjadi tabel siap olah."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "jasa-vibe-coding-mvp",
@@ -980,7 +1159,15 @@
         "Penyerahan kode sumber bersih beserta panduan menjalankan dan memublikasikannya.",
         "1 putaran penyempurnaan alur utama berdasarkan hasil uji coba awal."
       ],
-      "tags": ["jasa", "vibe coding", "mvp", "web app", "prototipe", "react", "tools"],
+      "tags": [
+        "jasa",
+        "vibe coding",
+        "mvp",
+        "web app",
+        "prototipe",
+        "react",
+        "tools"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -988,7 +1175,8 @@
           "accent": "#2E66F5",
           "caption": "Dari konsep singkat menjadi antarmuka web app responsif yang bisa langsung diuji."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "jasa-design-produk-konten",
@@ -1014,7 +1202,15 @@
         "File master yang mudah disunting ulang (Figma atau Canva) beserta hasil ekspor siap unggah.",
         "2 kali kesempatan revisi desain terarah."
       ],
-      "tags": ["jasa", "design", "desain", "ui design", "figma", "grafis", "carousel"],
+      "tags": [
+        "jasa",
+        "design",
+        "desain",
+        "ui design",
+        "figma",
+        "grafis",
+        "carousel"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -1022,7 +1218,8 @@
           "accent": "#2E66F5",
           "caption": "Kanvas desain modular dengan sistem grid, tipografi, dan komponen konsisten."
         }
-      ]
+      ],
+      "isSample": true
     },
     {
       "id": "jasa-ugc-video-konten",
@@ -1048,7 +1245,15 @@
         "Penyesuaian pencahayaan natural, audio jernih, dan subtitle bersih siap tayang.",
         "Hak penggunaan konten organik untuk kanal media sosial resmi brand."
       ],
-      "tags": ["jasa", "ugc", "user generated content", "video konten", "iklan", "reels", "tiktok"],
+      "tags": [
+        "jasa",
+        "ugc",
+        "user generated content",
+        "video konten",
+        "iklan",
+        "reels",
+        "tiktok"
+      ],
       "gallery": [
         {
           "type": "artwork",
@@ -1056,7 +1261,8 @@
           "accent": "#2E66F5",
           "caption": "Format video vertikal natural dengan alur hook, demo singkat, dan penutup yang ramah."
         }
-      ]
+      ],
+      "isSample": true
     }
   ]
 }

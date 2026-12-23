@@ -36,7 +36,6 @@ export interface Category {
 }
 
 export interface CreatorContact {
-  email?: string;
   whatsapp?: string;
   instagram?: string;
   website?: string;
@@ -54,6 +53,7 @@ export interface Creator {
   initials: string;
   skills: string[];
   contact: CreatorContact;
+  isSample?: boolean;
 }
 
 export interface VideoChapter {
@@ -102,6 +102,30 @@ export interface Work {
   tags: string[];
   gallery: GallerySlide[];
   videoDemo?: VideoDemo;
+  videoUrl?: string;
+  isSample?: boolean;
+}
+
+export type WorkStatus = 'published' | 'draft';
+export type SubmissionStatus = 'pending' | 'approved' | 'rejected';
+
+export interface WorkSubmission {
+  id: string;
+  submitterUid: string;
+  submitterEmail: string;
+  creatorName: string;
+  categorySlug: string;
+  workTitle: string;
+  priceLabel: string;
+  workUrl: string;
+  summary: string;
+  audience: string;
+  status: SubmissionStatus;
+  videoUrl?: string;
+  adminNote: string;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+  createdAtLabel?: string;
 }
 
 export interface ShowcaseData {
@@ -117,4 +141,5 @@ export type RouteState =
   | { page: 'home' }
   | { page: 'category'; slug: string }
   | { page: 'work'; slug: string }
-  | { page: 'creator'; slug: string };
+  | { page: 'creator'; slug: string }
+  | { page: 'admin' };

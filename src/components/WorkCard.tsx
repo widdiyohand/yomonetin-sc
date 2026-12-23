@@ -30,6 +30,11 @@ export function WorkCard({ work, category, creator, onOpenWork }: WorkCardProps)
               BARU
             </span>
           )}
+          {work.isSample && (
+            <span className="absolute right-3 top-3 rounded-md border border-amber-300/45 bg-[#1C1608]/85 px-2 py-0.5 text-[11px] font-medium text-amber-200 backdrop-blur-sm">
+              Contoh
+            </span>
+          )}
         </div>
 
         <div className="flex flex-1 flex-col p-5">

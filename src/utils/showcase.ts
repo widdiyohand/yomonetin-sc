@@ -6,6 +6,7 @@ import type {
   SortOption,
   Work,
 } from '../types/showcase';
+import { getYouTubeEmbedUrl } from './securityValidation';
 
 export interface CategoryWithCount extends Category {
   count: number;
@@ -86,7 +87,8 @@ export function getNewWorks(data: ShowcaseData, limit?: number): Work[] {
 export function getVideoDemos(data: ShowcaseData): VideoDemoEntry[] {
   const entries: VideoDemoEntry[] = [];
   for (const work of data.works) {
-    if (!work.videoDemo) continue;
+    if (work.isSample) continue;
+    if (!getYouTubeEmbedUrl(work.videoUrl)) continue;
     const creator = getCreatorById(data, work.creatorId);
     const category = getCategoryBySlug(data, work.categorySlug);
     if (creator && category) {
@@ -186,6 +188,9 @@ export function parseHashRoute(hash: string): RouteState {
     return { page: 'home' };
   }
   const segments = cleaned.split('/').filter(Boolean);
+  if (segments.length === 1 && segments[0] === 'admin') {
+    return { page: 'admin' };
+  }
   if (segments.length === 2) {
     const [section, slug] = segments;
     const decodedSlug = decodeURIComponent(slug);
@@ -212,6 +217,8 @@ export function buildHashRoute(route: RouteState): string {
       return `#/karya/${encodeURIComponent(route.slug)}`;
     case 'creator':
       return `#/kreator/${encodeURIComponent(route.slug)}`;
+    case 'admin':
+      return '#/admin';
   }
 }
 
@@ -220,7 +227,17 @@ export function isValidSafeUrl(url: string): boolean {
   if (url.startsWith('/')) return true;
   try {
     const parsed = new URL(url);
-    return parsed.protocol === 'https:' || parsed.protocol === 'http:' || parsed.protocol === 'mailto:';
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+export function isValidHttpsUrl(url: string): boolean {
+  if (!url) return false;
+  try {
+    const parsed = new URL(url.trim());
+    return parsed.protocol === 'https:' && parsed.hostname.includes('.');
   } catch {
     return false;
   }
