@@ -1,0 +1,6 @@
+{
+  "name": "Monetin Showcase",
+  "description": "Etalase kurasi karya siap pakai dari member Monetin: produk digital, jasa, template, kelas, dan AI tools dalam tampilan yang rapi, hangat, dan kredibel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

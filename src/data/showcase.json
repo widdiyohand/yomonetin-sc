@@ -1,0 +1,1062 @@
+{
+  "site": {
+    "brandName": "Yo Monetine Showcase",
+    "heroKicker": "YO MONETINE SHOWCASE",
+    "heroTitleBefore": "Etalase karya",
+    "heroTitleItalic": "pilihan",
+    "heroTitleAfter": "member Monetin",
+    "heroSubtitle": "Kumpulan produk digital, jasa, template, dan tools siap pakai yang dirancang langsung oleh kreator Monetin untuk membantu bisnismu bertumbuh.",
+    "searchPlaceholder": "Cari nama karya, kreator, atau kata kunci…",
+    "featuredLabel": "Unggulan",
+    "footerTitle": "Pajang karyamu di sini",
+    "footerSubtitle": "Sudah punya produk digital, jasa, template, atau tools yang siap digunakan? Kirim karyamu agar mudah ditemukan oleh calon pembeli pertamamu.",
+    "footerCtaLabel": "Ajukan Karya",
+    "submissionEmail": "kurasi@monetin-showcase.id",
+    "submissionCriteria": [
+      "Karya orisinal milik member aktif Monetin dan sudah siap digunakan atau dipesan.",
+      "Memiliki halaman tujuan yang aktif (tautan pembelian, demo, atau kontak langsung).",
+      "Dilengkapi deskripsi jujur mengenai masalah yang diselesaikan dan apa saja yang didapat.",
+      "Menggunakan visual yang rapi dan tidak menyertakan klaim berlebihan atau testimoni palsu."
+    ],
+    "copyright": "© 2026 Yo Monetine Showcase. Dikurasi untuk komunitas kreator Indonesia.",
+    "policies": [
+      {
+        "slug": "kebijakan-kurasi",
+        "title": "Kebijakan Kurasi",
+        "updatedAt": "Desember 2026",
+        "summary": "Setiap karya yang tampil di etalase ini telah melewati tinjauan kerapian, kejelasan manfaat, dan kesiapan tautan tujuan.",
+        "sections": [
+          {
+            "heading": "Kriteria Orisinalitas",
+            "body": "Karya wajib merupakan hasil produksi asli member atau tim yang sah, tidak melanggar hak cipta font, gambar, maupun merek pihak ketiga."
+          },
+          {
+            "heading": "Kejujuran Informasi",
+            "body": "Kami tidak menampilkan angka penjualan, ulasan rekayasa, atau penghitung pembeli. Calon pembeli menilai setiap karya dari kegunaan nyata, demo, dan kejelasan cakupan."
+          },
+          {
+            "heading": "Proses Pembaruan",
+            "body": "Member dapat mengajukan pembaruan harga, deskripsi, atau tautan demo kapan saja melalui tim kurasi agar etalase selalu relevan."
+          }
+        ]
+      },
+      {
+        "slug": "syarat-ketentuan",
+        "title": "Syarat & Ketentuan",
+        "updatedAt": "Desember 2026",
+        "summary": "Etalase ini berfungsi sebagai direktori kurasi yang menghubungkan pengunjung langsung dengan tautan milik masing-masing kreator.",
+        "sections": [
+          {
+            "heading": "Transaksi Langsung",
+            "body": "Seluruh proses pembelian, konsultasi, dan dukungan purnajual berlangsung langsung antara pembeli dan kreator melalui tautan resmi yang tercantum di halaman detail karya."
+          },
+          {
+            "heading": "Tanggung Jawab Konten",
+            "body": "Harga, lisensi penggunaan, serta jadwal pengerjaan jasa sepenuhnya ditentukan oleh kreator pemilik karya."
+          }
+        ]
+      },
+      {
+        "slug": "kebijakan-privasi",
+        "title": "Kebijakan Privasi",
+        "updatedAt": "Desember 2026",
+        "summary": "Kami menjaga penjelajahan tetap ringan tanpa pelacakan iklan pihak ketiga yang mengganggu.",
+        "sections": [
+          {
+            "heading": "Penggunaan Data Lokal",
+            "body": "Pencarian, penyaringan kategori, dan penjelajahan etalase berjalan langsung di perangkatmu tanpa menyimpan riwayat pribadi ke server eksternal."
+          },
+          {
+            "heading": "Pengajuan Karya",
+            "body": "Data yang kamu kirim saat mengajukan karya melalui formulir panduan hanya digunakan untuk meninjau kelayakan dan menghubungi kamu terkait status kurasi."
+          }
+        ]
+      }
+    ]
+  },
+  "categories": [
+    {
+      "slug": "produk-digital",
+      "name": "Produk Digital",
+      "description": "E-book, playbook praktis, kalkulator spreadsheet, dan panduan siap pakai untuk operasional bisnis harian."
+    },
+    {
+      "slug": "jasa",
+      "name": "Jasa",
+      "description": "Layanan spesialis mulai dari clipping, prompting, workflow automation, scraping, vibe coding, design, UGC, hingga identitas brand."
+    },
+    {
+      "slug": "template",
+      "name": "Template",
+      "description": "Sistem Notion, kit landing page, dan deck presentasi rapi yang bisa langsung disesuaikan dalam hitungan menit."
+    },
+    {
+      "slug": "kelas-konten",
+      "name": "Kelas & Konten",
+      "description": "Kelas terstruktur dan workshop praktik dari kreator yang langsung mengajarkan alur kerja nyata."
+    },
+    {
+      "slug": "ai-tools",
+      "name": "AI Tools",
+      "description": "Alur otomasi, prompt pack teruji, dan alat bantu berbasis AI untuk mempercepat pekerjaan tim kecil."
+    }
+  ],
+  "creators": [
+    {
+      "id": "raka-pratama",
+      "slug": "raka-pratama",
+      "name": "Raka Pratama",
+      "specialty": "Desainer Sistem & Notion Architect",
+      "city": "Bandung",
+      "bio": "Membantu studio kecil dan pekerja lepas merapikan proyek, klien, serta keuangan harian ke dalam satu ruang kerja yang tenang dan mudah diikuti.",
+      "avatarBg": "#DCE5DE",
+      "avatarInk": "#1B4332",
+      "initials": "RP",
+      "skills": ["Sistem Notion", "SOP Studio", "Deck Presentasi", "Operasional Klien"],
+      "contact": {
+        "email": "raka@pratamasystem.id",
+        "whatsapp": "https://wa.me/6281234567001",
+        "instagram": "https://instagram.com/rakapratama.work",
+        "website": "https://pratamasystem.id"
+      }
+    },
+    {
+      "id": "nadia-kusuma",
+      "slug": "nadia-kusuma",
+      "name": "Nadia Kusuma",
+      "specialty": "Web Developer & UI Engineer",
+      "city": "Jakarta",
+      "bio": "Merancang antarmuka web ringan, editorial, dan mudah dirawat agar brand lokal tampil percaya diri sejak kunjungan pertama.",
+      "avatarBg": "#E8E4DA",
+      "avatarInk": "#38352E",
+      "initials": "NK",
+      "skills": ["Landing Page", "UI Design", "React & Tailwind", "Edukasi No-Code"],
+      "contact": {
+        "email": "halo@nadiakusuma.dev",
+        "whatsapp": "https://wa.me/6281234567002",
+        "instagram": "https://instagram.com/nadiakusuma.ui",
+        "website": "https://nadiakusuma.dev"
+      }
+    },
+    {
+      "id": "dimas-wijaya",
+      "slug": "dimas-wijaya",
+      "name": "Dimas Wijaya",
+      "specialty": "Otomasi AI & Workflow Specialist",
+      "city": "Yogyakarta",
+      "bio": "Membangun alur kerja otomasi praktis yang memangkas tugas berulang bagi pemilik bisnis digital, tanpa setup teknis yang rumit.",
+      "avatarBg": "#DFDFE3",
+      "avatarInk": "#292D36",
+      "initials": "DW",
+      "skills": ["Otomasi WhatsApp", "Prompt Engineering", "Workflow n8n/Make", "Riset Produk"],
+      "contact": {
+        "email": "dimas@alurotomasi.id",
+        "whatsapp": "https://wa.me/6281234567003",
+        "website": "https://alurotomasi.id"
+      }
+    },
+    {
+      "id": "siti-rahmawati",
+      "slug": "siti-rahmawati",
+      "name": "Siti Rahmawati",
+      "specialty": "Brand Strategist & Copywriter",
+      "city": "Surabaya",
+      "bio": "Merumuskan arah visual dan pesan penjualan yang jernih agar produk digital maupun jasa lokal terasa meyakinkan tanpa terdengar memaksa.",
+      "avatarBg": "#ECE1D8",
+      "avatarInk": "#5A3825",
+      "initials": "SR",
+      "skills": ["Identitas Brand", "Copywriting", "Audit Konversi", "Narasi Produk"],
+      "contact": {
+        "email": "siti@katadansistem.id",
+        "whatsapp": "https://wa.me/6281234567004",
+        "instagram": "https://instagram.com/sitirahma.brand"
+      }
+    },
+    {
+      "id": "bima-santoso",
+      "slug": "bima-santoso",
+      "name": "Bima Santoso",
+      "specialty": "Fotografer Produk & Visual Maker",
+      "city": "Bali",
+      "bio": "Membantu UMKM dan kreator menghasilkan foto serta video demo produk berkarakter hangat hanya dengan peralatan ringkas.",
+      "avatarBg": "#E6E8DE",
+      "avatarInk": "#364026",
+      "initials": "BS",
+      "skills": ["Video Produk", "Fotografi Katalog", "Color Grading", "Arah Visual"],
+      "contact": {
+        "email": "bima@bingkaikarsa.id",
+        "instagram": "https://instagram.com/bimasantoso.lens",
+        "website": "https://bingkaikarsa.id"
+      }
+    },
+    {
+      "id": "tari-handayani",
+      "slug": "tari-handayani",
+      "name": "Tari Handayani",
+      "specialty": "Edukator Keuangan & Creator Ekonomi",
+      "city": "Jakarta",
+      "bio": "Menyusun alat hitung keuangan yang sederhana dan membumi agar pekerja kreatif bisa mengambil keputusan bisnis berbasis angka nyata.",
+      "avatarBg": "#E3E5DF",
+      "avatarInk": "#2B3A32",
+      "initials": "TH",
+      "skills": ["Arus Kas UMKM", "Spreadsheet Bisnis", "Perencanaan Pajak", "Harga Jual"],
+      "contact": {
+        "email": "tari@ruangkas.id",
+        "whatsapp": "https://wa.me/6281234567006",
+        "instagram": "https://instagram.com/tarihandayani.kas"
+      }
+    }
+  ],
+  "works": [
+    {
+      "id": "ruang-kerja-agency-os",
+      "slug": "ruang-kerja-agency-os",
+      "title": "Ruang Kerja Agency OS",
+      "shortDesc": "Template Notion terpadu untuk mengelola proyek klien, tenggat, dan tagihan studio kecil.",
+      "categorySlug": "template",
+      "creatorId": "raka-pratama",
+      "priceLabel": "Mulai dari Rp249.000",
+      "priceValue": 249000,
+      "isNew": true,
+      "featured": true,
+      "createdAt": "2026-12-18",
+      "thumbnailImage": "/src/assets/images/work_notion_os_1798032977556.jpg",
+      "ctaLabel": "Beli Template",
+      "ctaUrl": "https://pratamasystem.id/agency-os",
+      "problem": "Banyak pekerja lepas dan tim kecil masih menyimpan brief di chat, jadwal di kalender terpisah, dan status tagihan di catatan acak sehingga mudah melewatkan revisi penting.",
+      "audience": "Freelancer senior, studio desain, agensi konten, dan konsultan dengan 2 hingga 15 klien aktif.",
+      "included": [
+        "Dashboard proyek utama dengan tampilan kalender dan status progres.",
+        "Portal klien siap dibagikan untuk persetujuan revisi dan arsip dokumen.",
+        "Pencatat tagihan otomatis lengkap dengan template invoice ringkas.",
+        "Video panduan pengaturan awal berdurasi 18 menit."
+      ],
+      "tags": ["notion", "template", "manajemen proyek", "agensi", "klien"],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "/src/assets/images/work_notion_os_1798032977556.jpg",
+          "caption": "Tampilan utama Ruang Kerja Agency OS pada desktop."
+        },
+        {
+          "type": "artwork",
+          "artworkKey": "slide-deck",
+          "accent": "#1B4332",
+          "caption": "Alur portal klien dan daftar tugas terhubung langsung."
+        },
+        {
+          "type": "artwork",
+          "artworkKey": "ledger-sheet",
+          "accent": "#2E4A3B",
+          "caption": "Ringkasan tagihan bulanan dan status pembayaran klien."
+        }
+      ],
+      "videoDemo": {
+        "title": "Demo Alur Proyek di Agency OS",
+        "duration": "02:14",
+        "summary": "Lihat bagaimana satu brief klien baru berubah menjadi jadwal kerja, portal revisi, dan draf invoice dalam kurang dari dua menit.",
+        "chapters": [
+          {
+            "timestamp": "00:00",
+            "title": "Tambah klien dan brief baru",
+            "description": "Formulir masuk otomatis membuat kartu proyek dan folder arsip klien.",
+            "durationSec": 42,
+            "highlightMetric": "1 klik buat proyek"
+          },
+          {
+            "timestamp": "00:42",
+            "title": "Kelola revisi tanpa tenggelam di chat",
+            "description": "Setiap umpan balik klien terhubung ke tenggat dan penanggung jawabnya.",
+            "durationSec": 50,
+            "highlightMetric": "Portal klien bersih"
+          },
+          {
+            "timestamp": "01:32",
+            "title": "Tutup proyek dan kirim tagihan",
+            "description": "Status proyek selesai langsung memperbarui daftar piutang bulan berjalan.",
+            "durationSec": 42,
+            "highlightMetric": "Invoice siap ekspor"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kit-landing-page-studio",
+      "slug": "kit-landing-page-studio",
+      "title": "Kit Landing Page Studio",
+      "shortDesc": "Koleksi 12 tata letak halaman penjualan editorial siap pakai untuk brand jasa dan produk digital.",
+      "categorySlug": "template",
+      "creatorId": "nadia-kusuma",
+      "priceLabel": "Mulai dari Rp390.000",
+      "priceValue": 390000,
+      "isNew": true,
+      "featured": true,
+      "createdAt": "2026-12-15",
+      "thumbnailImage": "/src/assets/images/work_landing_kit_1798032979216.jpg",
+      "ctaLabel": "Lihat Demo & Beli",
+      "ctaUrl": "https://nadiakusuma.dev/landing-kit",
+      "problem": "Halaman penjualan sering terlihat seragam seperti template bawaan, membuat calon pembeli ragu sebelum sempat membaca penawaran utamamu.",
+      "audience": "Kreator produk digital, konsultan, dan pemilik studio kreatif yang ingin meluncurkan halaman penawaran berkelas dengan cepat.",
+      "included": [
+        "12 seksi modular responsif (Hero, Masalah, Bukti Kerja, Paket Harga, FAQ).",
+        "File Figma terstruktur lengkap dengan panduan tipografi dan palet warna.",
+        "Versi kode bersih React dan Tailwind siap pakai untuk pengembang.",
+        "Checklist pengujian kecepatan dan keterbacaan di layar ponsel."
+      ],
+      "tags": ["landing page", "template", "ui kit", "figma", "tailwind"],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "/src/assets/images/work_landing_kit_1798032979216.jpg",
+          "caption": "Tata letak editorial hero dengan komposisi tipografi serif dan foto produk."
+        },
+        {
+          "type": "artwork",
+          "artworkKey": "curriculum-grid",
+          "accent": "#2C3E35",
+          "caption": "Sistem grid modular 12 bagian yang mudah disusun ulang."
+        }
+      ],
+      "videoDemo": {
+        "title": "Tur Cepat 12 Blok Landing Page",
+        "duration": "01:48",
+        "summary": "Perbandingan komposisi desktop dan ponsel serta cara mengganti palet warna brand hanya dalam satu tempat.",
+        "chapters": [
+          {
+            "timestamp": "00:00",
+            "title": "Susun struktur cerita penawaran",
+            "description": "Pilih kombinasi blok sesuai jenis produk: jasa, kelas, atau unduhan digital.",
+            "durationSec": 36,
+            "highlightMetric": "12 blok modular"
+          },
+          {
+            "timestamp": "00:36",
+            "title": "Sesuaikan warna dan tipografi",
+            "description": "Token desain terpusat menjaga konsistensi semua tombol dan kartu.",
+            "durationSec": 38,
+            "highlightMetric": "Siap kustomisasi"
+          },
+          {
+            "timestamp": "01:14",
+            "title": "Cek responsivitas layar ponsel",
+            "description": "Semua jarak, ukuran huruf, dan area sentuh sudah dioptimalkan untuk ponsel.",
+            "durationSec": 34,
+            "highlightMetric": "Mobile-ready"
+          }
+        ]
+      }
+    },
+    {
+      "id": "automasi-lead-whatsapp-ai",
+      "slug": "automasi-lead-whatsapp-ai",
+      "title": "Alur Otomasi Lead WhatsApp AI",
+      "shortDesc": "Blueprint siap impor untuk membalas pertanyaan awal calon pembeli dan mencatat prospek ke spreadsheet.",
+      "categorySlug": "ai-tools",
+      "creatorId": "dimas-wijaya",
+      "priceLabel": "Mulai dari Rp349.000",
+      "priceValue": 349000,
+      "isNew": false,
+      "featured": true,
+      "createdAt": "2026-11-28",
+      "thumbnailImage": "/src/assets/images/work_ai_workflow_1798032978299.jpg",
+      "ctaLabel": "Coba Demo",
+      "ctaUrl": "https://alurotomasi.id/lead-wa",
+      "problem": "Pertanyaan masuk dari iklan atau media sosial sering terlambat dibalas di luar jam kerja, sementara data calon pembeli tidak pernah tercatat rapi untuk tindak lanjut.",
+      "audience": "Pemilik bisnis jasa, kelas daring, dan toko online yang melayani konsultasi lewat WhatsApp.",
+      "included": [
+        "File blueprint alur otomasi siap impor untuk n8n dan Make.",
+        "Prompt asisten ramah berbahasa Indonesia lengkap dengan aturan eskalasi ke admin.",
+        "Template spreadsheet pencatat prospek beserta status tindak lanjut.",
+        "Panduan pemasangan langkah demi langkah tanpa istilah teknis membingungkan."
+      ],
+      "tags": ["ai", "whatsapp", "otomasi", "workflow", "crm"],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "/src/assets/images/work_ai_workflow_1798032978299.jpg",
+          "caption": "Diagram alur otomasi dari pesan masuk hingga pencatatan prospek."
+        },
+        {
+          "type": "artwork",
+          "artworkKey": "workflow-flow",
+          "accent": "#1B4332",
+          "caption": "Aturan penyaringan pertanyaan dan serah terima ke tim admin."
+        }
+      ],
+      "videoDemo": {
+        "title": "Simulasi Balas Pesan & Catat Prospek",
+        "duration": "02:05",
+        "summary": "Saksikan simulasi pesan calon pembeli dari Instagram hingga masuk rapi ke tabel tindak lanjut tim sales.",
+        "chapters": [
+          {
+            "timestamp": "00:00",
+            "title": "Pesan masuk dikenali otomatis",
+            "description": "Sistem membaca kebutuhan pembeli dan menjawab sesuai katalog resmi.",
+            "durationSec": 45,
+            "highlightMetric": "Respon konsisten"
+          },
+          {
+            "timestamp": "00:45",
+            "title": "Eskalasi halus ke manusia",
+            "description": "Jika pertanyaan bersifat khusus, percakapan langsung diteruskan ke admin.",
+            "durationSec": 40,
+            "highlightMetric": "Kontrol tetap di tim"
+          },
+          {
+            "timestamp": "01:25",
+            "title": "Ringkasan prospek tersimpan",
+            "description": "Nama, kebutuhan, dan jadwal follow-up masuk rapi ke spreadsheet.",
+            "durationSec": 40,
+            "highlightMetric": "Zero copy-paste"
+          }
+        ]
+      }
+    },
+    {
+      "id": "jasa-identitas-brand-ringkas",
+      "slug": "jasa-identitas-brand-ringkas",
+      "title": "Jasa Identitas Brand Ringkas",
+      "shortDesc": "Pembuatan logo, sistem warna, tipografi, dan panduan pakai praktis dalam 10 hari kerja.",
+      "categorySlug": "jasa",
+      "creatorId": "siti-rahmawati",
+      "priceLabel": "Mulai dari Rp1.850.000",
+      "priceValue": 1850000,
+      "isNew": false,
+      "featured": true,
+      "createdAt": "2026-11-20",
+      "thumbnailImage": "/src/assets/images/work_brand_kit_1798032977656.jpg",
+      "ctaLabel": "Hubungi Kreator",
+      "ctaUrl": "https://wa.me/6281234567004?text=Halo%20Siti%2C%20saya%20tertarik%20dengan%20Jasa%20Identitas%20Brand%20Ringkas",
+      "problem": "Bisnis baru sering tampil tidak konsisten di media sosial, katalog, dan kemasan karena belum memiliki panduan visual yang mudah diikuti.",
+      "audience": "Brand produk lokal, kafe, konsultan independen, dan kreator yang siap menaikkan kepercayaan pasar.",
+      "included": [
+        "Sesi pemetaan arah brand berdurasi 60 menit.",
+        "Logo utama, varian monogram, dan panduan penempatan yang aman.",
+        "Sistem palet warna serta pasangan font siap pakai di Canva dan web.",
+        "Dokumen Brand Guideline ringkas berformat PDF."
+      ],
+      "tags": ["branding", "logo", "jasa", "identitas visual", "guideline"],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "/src/assets/images/work_brand_kit_1798032977656.jpg",
+          "caption": "Contoh aplikasi identitas visual pada kartu nama dan alat tulis cetak."
+        },
+        {
+          "type": "artwork",
+          "artworkKey": "editorial-book",
+          "accent": "#473729",
+          "caption": "Buku panduan singkat untuk menjaga konsistensi desain sehari-hari."
+        }
+      ]
+    },
+    {
+      "id": "jasa-video-produk-pendek",
+      "slug": "jasa-video-produk-pendek",
+      "title": "Jasa Video Demo Produk Pendek",
+      "shortDesc": "Produksi video showcase 60 detik yang tenang dan informatif untuk halaman produk dan media sosial.",
+      "categorySlug": "jasa",
+      "creatorId": "bima-santoso",
+      "priceLabel": "Mulai dari Rp950.000",
+      "priceValue": 950000,
+      "isNew": false,
+      "featured": true,
+      "createdAt": "2026-11-12",
+      "thumbnailImage": "/src/assets/images/work_video_reel_1798032980251.jpg",
+      "ctaLabel": "Hubungi Kreator",
+      "ctaUrl": "https://bingkaikarsa.id/video-produk",
+      "problem": "Calon pembeli sering ragu membeli produk fisik maupun digital karena tidak bisa melihat bagaimana produk tersebut benar-benar dipakai.",
+      "audience": "Pemilik brand produk fisik, SaaS lokal, dan kreator template yang membutuhkan video demo berkarakter rapi.",
+      "included": [
+        "Penyusunan alur cerita dan daftar adegan singkat sebelum produksi.",
+        "1 video utama berdurasi 45–60 detik (rasio 16:9 dan 9:16).",
+        "Penyesuaian warna hangat natural dan tata teks subtitle yang bersih.",
+        "2 kali kesempatan revisi minor."
+      ],
+      "tags": ["video", "demo produk", "jasa", "showcase", "konten"],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "/src/assets/images/work_video_reel_1798032980251.jpg",
+          "caption": "Proses penyuntingan dan penyesuaian warna hangat di ruang produksi."
+        },
+        {
+          "type": "artwork",
+          "artworkKey": "photo-frame",
+          "accent": "#364026",
+          "caption": "Format adaptasi layar lebar untuk web dan vertikal untuk reels."
+        }
+      ],
+      "videoDemo": {
+        "title": "Cuplikan Showreel Video Produk",
+        "duration": "01:22",
+        "summary": "Rangkaian potongan demo singkat memperlihatkan tempo penyuntingan, tipografi layar, dan pencahayaan natural khas Bingkai Karsa.",
+        "chapters": [
+          {
+            "timestamp": "00:00",
+            "title": "Pembuka visual produk",
+            "description": "Menangkap detail tekstur dan konteks penggunaan dalam 5 detik pertama.",
+            "durationSec": 26,
+            "highlightMetric": "Fokus ke manfaat"
+          },
+          {
+            "timestamp": "00:26",
+            "title": "Demonstrasi fitur utama",
+            "description": "Transisi tenang yang memberi waktu penonton memahami isi produk.",
+            "durationSec": 32,
+            "highlightMetric": "Rasio 16:9 & 9:16"
+          },
+          {
+            "timestamp": "00:58",
+            "title": "Penutup & ajakan aksi",
+            "description": "Tampilan akhir rapi yang langsung mengarah ke halaman pembelian.",
+            "durationSec": 24,
+            "highlightMetric": "Siap tayang"
+          }
+        ]
+      }
+    },
+    {
+      "id": "kalkulator-arus-kas-umkm",
+      "slug": "kalkulator-arus-kas-umkm",
+      "title": "Kalkulator Arus Kas UMKM",
+      "shortDesc": "Spreadsheet gratis untuk memantau pemasukan, beban tetap, dan proyeksi kas tiga bulan ke depan.",
+      "categorySlug": "produk-digital",
+      "creatorId": "tari-handayani",
+      "priceLabel": "Gratis",
+      "priceValue": 0,
+      "isNew": true,
+      "featured": true,
+      "createdAt": "2026-12-20",
+      "thumbnailImage": "/src/assets/images/work_finance_sheet_1798032980080.jpg",
+      "ctaLabel": "Unduh Gratis",
+      "ctaUrl": "https://ruangkas.id/arus-kas-umkm",
+      "problem": "Banyak usaha yang terlihat ramai transaksi namun tiba-tiba kehabisan kas operasional karena belum memisahkan uang usaha dan proyeksi tagihan.",
+      "audience": "Pemilik UMKM, brand mandiri, dan pekerja kreatif yang baru mulai merapikan pembukuan.",
+      "included": [
+        "File Google Sheets dan Excel siap salin dengan rumus otomatis.",
+        "Grafik ringkas arus kas masuk, keluar, dan saldo akhir per bulan.",
+        "Kategori biaya operasional yang sudah disesuaikan untuk bisnis di Indonesia.",
+        "Lembar panduan singkat pengisian pertama dalam 10 menit."
+      ],
+      "tags": ["keuangan", "spreadsheet", "gratis", "umkm", "arus kas"],
+      "gallery": [
+        {
+          "type": "image",
+          "src": "/src/assets/images/work_finance_sheet_1798032980080.jpg",
+          "caption": "Ringkasan grafik arus kas dan saldo operasional bulanan."
+        },
+        {
+          "type": "artwork",
+          "artworkKey": "ledger-sheet",
+          "accent": "#1B4332",
+          "caption": "Lembar pencatatan harian sederhana yang langsung memperbarui laporan."
+        }
+      ]
+    },
+    {
+      "id": "playbook-copywriting-konversi",
+      "slug": "playbook-copywriting-konversi",
+      "title": "Playbook Copywriting Konversi",
+      "shortDesc": "Panduan menulis halaman produk dan pesan penawaran yang hangat tanpa terdengar memaksa.",
+      "categorySlug": "produk-digital",
+      "creatorId": "siti-rahmawati",
+      "priceLabel": "Mulai dari Rp129.000",
+      "priceValue": 129000,
+      "isNew": true,
+      "featured": false,
+      "createdAt": "2026-12-19",
+      "artworkKey": "editorial-book",
+      "artworkAccent": "#5A3825",
+      "ctaLabel": "Beli Playbook",
+      "ctaUrl": "https://katadansistem.id/playbook",
+      "problem": "Banyak kreator punya produk bagus, tetapi kesulitan menjelaskan nilainya secara singkat sehingga calon pembeli pergi sebelum mencoba.",
+      "audience": "Pembuat produk digital, penjual jasa, dan pengelola komunitas yang menulis halaman penawarannya sendiri.",
+      "included": [
+        "E-book 78 halaman dengan contoh sebelum dan sesudah penulisan.",
+        "15 kerangka kalimat pembuka, penjelasan manfaat, dan penutup yang sopan.",
+        "Lembar kerja riset bahasa calon pembeli dari pertanyaan sehari-hari.",
+        "Daftar kata yang sebaiknya dihindari agar tulisan tetap kredibel."
+      ],
+      "tags": ["copywriting", "e-book", "produk digital", "penjualan", "menulis"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "editorial-book",
+          "accent": "#5A3825",
+          "caption": "E-book editorial 78 halaman dengan studi kasus lokal."
+        }
+      ]
+    },
+    {
+      "id": "kelas-website-tanpa-coding",
+      "slug": "kelas-website-tanpa-coding",
+      "title": "Kelas Bangun Website Portofolio",
+      "shortDesc": "Kelas video 6 modul untuk merancang, menata, dan menerbitkan website karya sendiri dalam akhir pekan.",
+      "categorySlug": "kelas-konten",
+      "creatorId": "nadia-kusuma",
+      "priceLabel": "Mulai dari Rp299.000",
+      "priceValue": 299000,
+      "isNew": false,
+      "featured": false,
+      "createdAt": "2026-11-05",
+      "artworkKey": "curriculum-grid",
+      "artworkAccent": "#1B4332",
+      "ctaLabel": "Daftar Kelas",
+      "ctaUrl": "https://nadiakusuma.dev/kelas-web",
+      "problem": "Ingin punya rumah digital untuk memajang karya sendiri, tetapi selalu terhenti di tahap memilih warna, tata letak, dan publikasi.",
+      "audience": "Desainer, penulis, konsultan, dan member komunitas yang ingin menerbitkan situs personal rapi.",
+      "included": [
+        "6 modul video ringkas dengan total durasi 3 jam.",
+        "Template struktur halaman portofolio dan halaman studi kasus.",
+        "Panduan memilih font, kontras warna, serta foto yang ringan dimuat.",
+        "Akses pembaruan materi tanpa biaya tambahan."
+      ],
+      "tags": ["kelas", "website", "portofolio", "desain web", "konten"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "curriculum-grid",
+          "accent": "#1B4332",
+          "caption": "Kurikulum 6 modul terstruktur dari sketsa hingga tayang."
+        }
+      ]
+    },
+    {
+      "id": "prompt-pack-riset-produk",
+      "slug": "prompt-pack-riset-produk",
+      "title": "Prompt Pack Riset Produk",
+      "shortDesc": "Kumpulan 35 prompt terstruktur gratis untuk menggali ide produk, validasi masalah, dan menyusun FAQ.",
+      "categorySlug": "ai-tools",
+      "creatorId": "dimas-wijaya",
+      "priceLabel": "Gratis",
+      "priceValue": 0,
+      "isNew": true,
+      "featured": false,
+      "createdAt": "2026-12-16",
+      "artworkKey": "prompt-cards",
+      "artworkAccent": "#292D36",
+      "ctaLabel": "Akses Gratis",
+      "ctaUrl": "https://alurotomasi.id/prompt-riset",
+      "problem": "Bertanya ke AI secara umum sering menghasilkan jawaban datar dan tidak sesuai konteks pasar lokal Indonesia.",
+      "audience": "Kreator yang sedang merancang produk digital pertama atau ingin menguji sudut pandang penawaran baru.",
+      "included": [
+        "35 prompt terkelompok ke dalam 4 tahap: eksplorasi, wawancara, positioning, dan FAQ.",
+        "Contoh hasil keluaran sehingga kamu tahu cara menyuntingnya.",
+        "Format Notion dan PDF agar mudah disalin kapan saja."
+      ],
+      "tags": ["ai", "prompt", "riset", "gratis", "produk digital"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "prompt-cards",
+          "accent": "#292D36",
+          "caption": "Kartu prompt terstruktur yang bisa langsung disalin."
+        }
+      ]
+    },
+    {
+      "id": "template-deck-presentasi-klien",
+      "slug": "template-deck-presentasi-klien",
+      "title": "Deck Presentasi Proposal Klien",
+      "shortDesc": "Template 24 slide bersih untuk menyajikan ruang lingkup, lini masa, dan penawaran harga secara profesional.",
+      "categorySlug": "template",
+      "creatorId": "raka-pratama",
+      "priceLabel": "Mulai dari Rp179.000",
+      "priceValue": 179000,
+      "isNew": false,
+      "featured": false,
+      "createdAt": "2026-10-28",
+      "artworkKey": "slide-deck",
+      "artworkAccent": "#2C4236",
+      "ctaLabel": "Beli Template",
+      "ctaUrl": "https://pratamasystem.id/proposal-deck",
+      "problem": "Proposal berbentuk dokumen panjang sering dilewati calon klien sibuk dan tidak mencerminkan kualitas kerja yang sebenarnya.",
+      "audience": "Agensi kecil, konsultan independen, dan desainer lepas yang rutin mengirim penawaran proyek.",
+      "included": [
+        "24 slide rapi untuk Figma, Keynote, dan Google Slides.",
+        "Struktur alur narasi: masalah, pendekatan, hasil kerja, jadwal, dan investasi.",
+        "Panduan singkat mengganti warna dan tipografi dalam 5 menit."
+      ],
+      "tags": ["template", "presentasi", "proposal", "klien", "slide"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "slide-deck",
+          "accent": "#2C4236",
+          "caption": "Tata letak slide bersih dengan hirarki visual yang tenang."
+        }
+      ]
+    },
+    {
+      "id": "workshop-foto-produk-ponsel",
+      "slug": "workshop-foto-produk-ponsel",
+      "title": "Workshop Foto Produk dari Ponsel",
+      "shortDesc": "Panduan praktik pencahayaan jendela dan komposisi katalog bersih cukup dengan kamera ponsel.",
+      "categorySlug": "kelas-konten",
+      "creatorId": "bima-santoso",
+      "priceLabel": "Mulai dari Rp199.000",
+      "priceValue": 199000,
+      "isNew": false,
+      "featured": false,
+      "createdAt": "2026-10-19",
+      "artworkKey": "photo-frame",
+      "artworkAccent": "#3D4630",
+      "ctaLabel": "Ikuti Workshop",
+      "ctaUrl": "https://bingkaikarsa.id/workshop-ponsel",
+      "problem": "Foto katalog produk sering tampak gelap atau ramai latar belakang, sehingga menurunkan kesan rapi etalase toko.",
+      "audience": "Pemilik brand kriya, kuliner kemasan, skincare lokal, dan reseller mandiri.",
+      "included": [
+        "Rekaman workshop praktik langsung berdurasi 90 menit.",
+        "Daftar properti latar murah yang mudah didapat di sekitar rumah.",
+        "Preset penyesuaian warna natural untuk Lightroom Mobile."
+      ],
+      "tags": ["kelas", "fotografi", "produk", "umkm", "konten"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "photo-frame",
+          "accent": "#3D4630",
+          "caption": "Panduan komposisi dan arah cahaya jendela untuk produk lokal."
+        }
+      ]
+    },
+    {
+      "id": "perencana-pajak-freelancer",
+      "slug": "perencana-pajak-freelancer",
+      "title": "Perencana Pajak & Tabungan Freelancer",
+      "shortDesc": "Spreadsheet sederhana untuk menyisihkan dana pajak, dana darurat, dan gaji bulanan tetap dari proyek lepas.",
+      "categorySlug": "produk-digital",
+      "creatorId": "tari-handayani",
+      "priceLabel": "Mulai dari Rp149.000",
+      "priceValue": 149000,
+      "isNew": false,
+      "featured": false,
+      "createdAt": "2026-10-08",
+      "artworkKey": "ledger-sheet",
+      "artworkAccent": "#2B3A32",
+      "ctaLabel": "Beli Produk",
+      "ctaUrl": "https://ruangkas.id/pajak-freelancer",
+      "problem": "Penghasilan proyek lepas yang tidak menentu sering habis tanpa sisa saat kewajiban tahunan dan biaya hidup tetap datang bersamaan.",
+      "audience": "Pekerja lepas, konsultan, dan kreator digital yang mulai menerima proyek rutin.",
+      "included": [
+        "Template pembagian otomatis setiap kali invoice dibayar.",
+        "Simulasi dana cadangan pajak pribadi berbasis proyeksi pendapatan.",
+        "Panduan menyusun gaji bulanan tetap untuk arus kas pribadi yang lebih tenang."
+      ],
+      "tags": ["keuangan", "pajak", "freelancer", "spreadsheet", "produk digital"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "ledger-sheet",
+          "accent": "#2B3A32",
+          "caption": "Tampilan alokasi pendapatan otomatis ke pos pajak dan operasional."
+        }
+      ]
+    },
+    {
+      "id": "jasa-audit-halaman-penjualan",
+      "slug": "jasa-audit-halaman-penjualan",
+      "title": "Jasa Audit Halaman Penjualan",
+      "shortDesc": "Tinjauan menyeluruh atas struktur pesan, alur baca, dan kejelasan tombol aksi dalam bentuk video 20 menit.",
+      "categorySlug": "jasa",
+      "creatorId": "siti-rahmawati",
+      "priceLabel": "Mulai dari Rp650.000",
+      "priceValue": 650000,
+      "isNew": false,
+      "featured": false,
+      "createdAt": "2026-09-25",
+      "artworkKey": "audit-report",
+      "artworkAccent": "#554336",
+      "ctaLabel": "Pesan Audit",
+      "ctaUrl": "https://katadansistem.id/audit",
+      "problem": "Halaman produk sudah dikunjungi calon pembeli tetapi belum menghasilkan pertanyaan atau pembelian karena pesan utama kurang jelas.",
+      "audience": "Pemilik produk digital, SaaS indie, dan penyedia jasa yang sudah punya landing page aktif.",
+      "included": [
+        "Video ulasan layar berdurasi 15–20 menit khusus untuk halamanmu.",
+        "Ringkasan 5 prioritas perbaikan paling berdampak beserta contoh revisi kalimat.",
+        "1 sesi tanya jawab singkat via chat dalam 7 hari setelah ulasan dikirim."
+      ],
+      "tags": ["jasa", "audit", "landing page", "copywriting", "konversi"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "audit-report",
+          "accent": "#554336",
+          "caption": "Laporan tertulis ringkas mendampingi rekaman ulasan layar."
+        }
+      ]
+    },
+    {
+      "id": "generator-brief-kreatif-ai",
+      "slug": "generator-brief-kreatif-ai",
+      "title": "Asisten Penyusun Brief Kreatif AI",
+      "shortDesc": "Alat bantu interaktif untuk mengubah catatan obrolan klien yang acak menjadi brief kerja siap eksekusi.",
+      "categorySlug": "ai-tools",
+      "creatorId": "dimas-wijaya",
+      "priceLabel": "Mulai dari Rp189.000",
+      "priceValue": 189000,
+      "isNew": true,
+      "featured": false,
+      "createdAt": "2026-12-14",
+      "artworkKey": "workflow-flow",
+      "artworkAccent": "#1B4332",
+      "ctaLabel": "Coba Demo",
+      "ctaUrl": "https://alurotomasi.id/brief-ai",
+      "problem": "Catatan rapat dengan klien sering berantakan dan menimbulkan salah paham soal ruang lingkup pekerjaan di tengah proyek.",
+      "audience": "Project manager, desainer lepas, copywriter, dan tim studio kecil.",
+      "included": [
+        "Akses template prompt dan lembar kerja terintegrasi Notion atau Google Docs.",
+        "Format keluaran otomatis: tujuan, target audiens, daftar deliverable, dan pertanyaan lanjutan.",
+        "Panduan menjaga rahasia data klien saat memakai alat AI."
+      ],
+      "tags": ["ai tools", "brief", "produktivitas", "agensi", "template"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "workflow-flow",
+          "accent": "#1B4332",
+          "caption": "Alur konversi catatan rapat menjadi dokumen brief yang terstruktur."
+        }
+      ]
+    },
+    {
+      "id": "jasa-clipping-video-pendek",
+      "slug": "jasa-clipping-video-pendek",
+      "title": "Jasa Clipping Video Pendek",
+      "shortDesc": "Pemotongan video panjang, podcast, atau webinar menjadi klip vertikal siap tayang lengkap dengan subtitle rapi.",
+      "categorySlug": "jasa",
+      "creatorId": "bima-santoso",
+      "priceLabel": "Mulai dari Rp450.000",
+      "priceValue": 450000,
+      "isNew": true,
+      "featured": false,
+      "createdAt": "2026-12-23",
+      "artworkKey": "clipping-timeline",
+      "artworkAccent": "#2E66F5",
+      "ctaLabel": "Hubungi Kreator",
+      "ctaUrl": "https://bingkaikarsa.id/jasa-clipping",
+      "problem": "Rekaman podcast, live, atau webinar berdurasi panjang sering menumpuk di arsip tanpa sempat diolah menjadi potongan konten harian yang mudah ditonton.",
+      "audience": "Kreator konten, podcaster, pemilik brand personal, dan tim pemasaran yang rutin merekam video panjang.",
+      "included": [
+        "Kurasi 10 klip vertikal terbaik (rasio 9:16) berdurasi 30–60 detik dari satu sumber video.",
+        "Subtitle dinamis berbahasa Indonesia yang sudah diperiksa ejaannya.",
+        "Judul pembuka ringkas dan penyesuaian suara dasar agar jernih di ponsel.",
+        "1 kali kesempatan revisi minor per paket."
+      ],
+      "tags": ["jasa", "clipping", "video pendek", "reels", "tiktok", "shorts", "editing"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "clipping-timeline",
+          "accent": "#2E66F5",
+          "caption": "Seleksi momen penting dan pemotongan timeline untuk format vertikal 9:16."
+        }
+      ]
+    },
+    {
+      "id": "jasa-prompting-ai-bisnis",
+      "slug": "jasa-prompting-ai-bisnis",
+      "title": "Jasa Prompting AI Bisnis",
+      "shortDesc": "Perancangan sistem prompt khusus sesuai gaya bahasa brand agar hasil AI konsisten dan langsung bisa dipakai tim.",
+      "categorySlug": "jasa",
+      "creatorId": "dimas-wijaya",
+      "priceLabel": "Mulai dari Rp350.000",
+      "priceValue": 350000,
+      "isNew": true,
+      "featured": false,
+      "createdAt": "2026-12-22",
+      "artworkKey": "prompt-console",
+      "artworkAccent": "#2E66F5",
+      "ctaLabel": "Hubungi Kreator",
+      "ctaUrl": "https://alurotomasi.id/jasa-prompting",
+      "problem": "Tim sering menghabiskan waktu mengulang instruksi ke AI karena hasilnya terlalu umum, kaku, atau tidak mengikuti standar penulisan bisnis.",
+      "audience": "Tim konten, pemilik UMKM, konsultan, dan agensi kecil yang memakai AI untuk pekerjaan harian.",
+      "included": [
+        "Sesi pemetaan 45 menit untuk merangkum kebutuhan dan gaya komunikasi brand.",
+        "Paket 12 prompt sistem siap pakai untuk riset, copywriting, balasan pelanggan, atau ringkasan dokumen.",
+        "Panduan variabel isian serta contoh output sebelum dan sesudah penyempurnaan.",
+        "Pendampingan penyesuaian selama 7 hari setelah serah terima."
+      ],
+      "tags": ["jasa", "prompting", "prompt engineering", "ai", "produktivitas", "copywriting"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "prompt-console",
+          "accent": "#2E66F5",
+          "caption": "Arsitektur prompt berlapis dengan aturan nada bahasa dan format keluaran tetap."
+        }
+      ]
+    },
+    {
+      "id": "jasa-workflow-automation",
+      "slug": "jasa-workflow-automation",
+      "title": "Jasa Workflow Automation",
+      "shortDesc": "Perancangan dan pemasangan alur kerja otomatis antar aplikasi agar proses bisnis berulang berjalan rapi tanpa salin manual.",
+      "categorySlug": "jasa",
+      "creatorId": "dimas-wijaya",
+      "priceLabel": "Mulai dari Rp1.200.000",
+      "priceValue": 1200000,
+      "isNew": true,
+      "featured": false,
+      "createdAt": "2026-12-21",
+      "artworkKey": "automation-nodes",
+      "artworkAccent": "#2E66F5",
+      "ctaLabel": "Hubungi Kreator",
+      "ctaUrl": "https://alurotomasi.id/workflow-automation",
+      "problem": "Pekerjaan administratif seperti memindahkan data formulir ke spreadsheet, mengirim notifikasi tim, dan follow-up prospek rawan terlewat jika masih manual.",
+      "audience": "Bisnis jasa, toko online, tim operasional kecil, dan kreator produk digital yang mulai kewalahan menangani tugas rutin.",
+      "included": [
+        "Audit alur kerja saat ini dan peta otomasi yang paling berdampak.",
+        "Implementasi 1 hingga 3 skenario otomasi di n8n, Make, atau Zapier sesuai kebutuhan.",
+        "Pengujian menyeluruh termasuk penanganan pesan eror dasar.",
+        "Video panduan pemakaian dan dokumentasi agar tim mudah merawatnya."
+      ],
+      "tags": ["jasa", "workflow automation", "workflow", "otomasi", "n8n", "make", "integrasi"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "automation-nodes",
+          "accent": "#2E66F5",
+          "caption": "Koneksi otomatis antara formulir masuk, CRM, notifikasi tim, dan laporan harian."
+        }
+      ]
+    },
+    {
+      "id": "jasa-scraping-data-web",
+      "slug": "jasa-scraping-data-web",
+      "title": "Jasa Scraping Data Web",
+      "shortDesc": "Pengambilan dan perapian data publik dari website ke format spreadsheet atau CSV siap olah untuk riset bisnis.",
+      "categorySlug": "jasa",
+      "creatorId": "tari-handayani",
+      "priceLabel": "Mulai dari Rp550.000",
+      "priceValue": 550000,
+      "isNew": true,
+      "featured": false,
+      "createdAt": "2026-12-20",
+      "artworkKey": "scraping-pipeline",
+      "artworkAccent": "#2E66F5",
+      "ctaLabel": "Hubungi Kreator",
+      "ctaUrl": "https://ruangkas.id/jasa-scraping",
+      "problem": "Mengumpulkan daftar katalog, harga pasar, atau direktori bisnis publik secara manual memakan waktu berhari-hari dan rentan salah ketik.",
+      "audience": "Analis bisnis, pemilik brand e-commerce, tim riset pasar, dan pekerja lepas yang membutuhkan dataset terstruktur.",
+      "included": [
+        "Pengambilan data publik dari sumber website yang disepakati bersama sesuai batas etika dan aturan akses.",
+        "Pembersihan duplikasi, penyeragaman format harga/tanggal, dan validasi kolom.",
+        "File hasil dalam format Google Sheets, Excel, atau CSV siap analisis.",
+        "Ringkasan struktur kolom dan catatan tanggal pengambilan data."
+      ],
+      "tags": ["jasa", "scraping", "data", "riset pasar", "spreadsheet", "csv", "ekstraksi data"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "scraping-pipeline",
+          "accent": "#2E66F5",
+          "caption": "Alur ekstraksi data publik terstruktur langsung menjadi tabel siap olah."
+        }
+      ]
+    },
+    {
+      "id": "jasa-vibe-coding-mvp",
+      "slug": "jasa-vibe-coding-mvp",
+      "title": "Jasa Vibe Coding MVP",
+      "shortDesc": "Pembuatan prototipe web app, landing page interaktif, atau micro-tools fungsional secara cepat dari ide hingga siap uji.",
+      "categorySlug": "jasa",
+      "creatorId": "nadia-kusuma",
+      "priceLabel": "Mulai dari Rp1.500.000",
+      "priceValue": 1500000,
+      "isNew": true,
+      "featured": false,
+      "createdAt": "2026-12-19",
+      "artworkKey": "vibe-coding",
+      "artworkAccent": "#2E66F5",
+      "ctaLabel": "Hubungi Kreator",
+      "ctaUrl": "https://nadiakusuma.dev/vibe-coding",
+      "problem": "Ide aplikasi atau alat bantu internal sering tertahan berbulan-bulan karena biaya pengembangan awal terasa terlalu besar sebelum ide tervalidasi.",
+      "audience": "Founder pemula, kreator produk digital, dan pemilik bisnis yang ingin menguji MVP web dalam hitungan hari.",
+      "included": [
+        "Diskusi ruang lingkup fitur inti agar prototipe fokus dan cepat selesai.",
+        "Pengembangan aplikasi web responsif berbasis React dan Tailwind yang rapi dipakai di desktop maupun ponsel.",
+        "Penyerahan kode sumber bersih beserta panduan menjalankan dan memublikasikannya.",
+        "1 putaran penyempurnaan alur utama berdasarkan hasil uji coba awal."
+      ],
+      "tags": ["jasa", "vibe coding", "mvp", "web app", "prototipe", "react", "tools"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "vibe-coding",
+          "accent": "#2E66F5",
+          "caption": "Dari konsep singkat menjadi antarmuka web app responsif yang bisa langsung diuji."
+        }
+      ]
+    },
+    {
+      "id": "jasa-design-produk-konten",
+      "slug": "jasa-design-produk-konten",
+      "title": "Jasa Design Produk & Konten",
+      "shortDesc": "Pengerjaan desain antarmuka landing page, carousel edukasi, dan materi kampanye digital yang selaras dengan identitas brand.",
+      "categorySlug": "jasa",
+      "creatorId": "raka-pratama",
+      "priceLabel": "Mulai dari Rp750.000",
+      "priceValue": 750000,
+      "isNew": true,
+      "featured": false,
+      "createdAt": "2026-12-18",
+      "artworkKey": "design-canvas",
+      "artworkAccent": "#2E66F5",
+      "ctaLabel": "Hubungi Kreator",
+      "ctaUrl": "https://pratamasystem.id/jasa-design",
+      "problem": "Materi promosi, slide presentasi, dan tampilan halaman produk yang tidak seragam membuat calon pembeli kesulitan menangkap kualitas penawaranmu.",
+      "audience": "Pemilik bisnis digital, penyedia jasa, konsultan, dan tim pemasaran yang membutuhkan aset desain rapi siap pakai.",
+      "included": [
+        "Paket desain pilihan: 1 halaman landing page di Figma atau 12 aset carousel/konten media sosial.",
+        "Penyelarasan tipografi, hierarki baca, serta sistem warna agar konsisten di semua kanal.",
+        "File master yang mudah disunting ulang (Figma atau Canva) beserta hasil ekspor siap unggah.",
+        "2 kali kesempatan revisi desain terarah."
+      ],
+      "tags": ["jasa", "design", "desain", "ui design", "figma", "grafis", "carousel"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "design-canvas",
+          "accent": "#2E66F5",
+          "caption": "Kanvas desain modular dengan sistem grid, tipografi, dan komponen konsisten."
+        }
+      ]
+    },
+    {
+      "id": "jasa-ugc-video-konten",
+      "slug": "jasa-ugc-video-konten",
+      "title": "Jasa UGC Video Konten",
+      "shortDesc": "Produksi video bergaya pengguna asli yang natural dan kredibel untuk demo produk, media sosial, maupun iklan digital.",
+      "categorySlug": "jasa",
+      "creatorId": "bima-santoso",
+      "priceLabel": "Mulai dari Rp600.000",
+      "priceValue": 600000,
+      "isNew": true,
+      "featured": false,
+      "createdAt": "2026-12-17",
+      "artworkKey": "ugc-creator",
+      "artworkAccent": "#2E66F5",
+      "ctaLabel": "Hubungi Kreator",
+      "ctaUrl": "https://bingkaikarsa.id/jasa-ugc",
+      "problem": "Video promosi yang terlalu kaku seperti iklan televisi sering langsung dilewati penonton karena terasa tidak dekat dengan keseharian mereka.",
+      "audience": "Brand produk lokal, skincare, kuliner kemasan, aplikasi mobile, dan penjual produk digital.",
+      "included": [
+        "Penulisan skrip ringan dengan dua pilihan kalimat pembuka (hook) untuk diuji.",
+        "Pengambilan gambar dan penyuntingan 1 video UGC vertikal (rasio 9:16) berdurasi 30–45 detik.",
+        "Penyesuaian pencahayaan natural, audio jernih, dan subtitle bersih siap tayang.",
+        "Hak penggunaan konten organik untuk kanal media sosial resmi brand."
+      ],
+      "tags": ["jasa", "ugc", "user generated content", "video konten", "iklan", "reels", "tiktok"],
+      "gallery": [
+        {
+          "type": "artwork",
+          "artworkKey": "ugc-creator",
+          "accent": "#2E66F5",
+          "caption": "Format video vertikal natural dengan alur hook, demo singkat, dan penutup yang ramah."
+        }
+      ]
+    }
+  ]
+}
